@@ -46,8 +46,10 @@ function readCloudSponsorFields(data: Record<string, unknown>): {
 	sponsor_nickname?: string;
 	sponsor_display?: "named" | "anonymous";
 } {
-	const nickname = String(data.sponsor_nickname || "").trim();
-	const displayRaw = String(data.sponsor_display || "").trim();
+	const nickname =
+		typeof data.sponsor_nickname === "string" ? data.sponsor_nickname.trim() : "";
+	const displayRaw =
+		typeof data.sponsor_display === "string" ? data.sponsor_display.trim() : "";
 	const display =
 		displayRaw === "named" || displayRaw === "anonymous" ? displayRaw : undefined;
 	return {

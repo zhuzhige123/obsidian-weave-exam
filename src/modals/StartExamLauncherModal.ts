@@ -52,7 +52,7 @@ export class StartExamLauncherModal extends Modal {
 
 		contentEl.createEl("p", {
 			cls: "setting-item-description",
-			text: "选择试卷文件夹或 Markdown 文件后可直接解析开考。日常浏览与选题请用「md文件试题源」在卡片管理中操作。",
+			text: "选择试卷文件夹或 Markdown 文件后可直接解析开考。日常浏览与选题请用「MD文件试题源」在卡片管理中操作。",
 		});
 
 		new Setting(contentEl)
@@ -209,7 +209,7 @@ export class StartExamLauncherModal extends Modal {
 
 		if (notes.length === 0) {
 			new Notice(
-				"所选范围在库中找不到对应文件夹/文件。请重新添加试卷范围（注意路径大小写，例如 Weave/exam）。"
+				"所选范围在库中找不到对应文件夹/文件。请重新添加试卷范围（注意路径大小写，例如 Weave/Exam）。"
 			);
 			return;
 		}
@@ -224,7 +224,11 @@ export class StartExamLauncherModal extends Modal {
 
 		let target: TFile | null = null;
 		if (withQuestions.length === 1) {
-			const abstract = this.app.vault.getAbstractFileByPath(withQuestions[0]!.path);
+			const only = withQuestions[0];
+			if (!only) {
+				return;
+			}
+			const abstract = this.app.vault.getAbstractFileByPath(only.path);
 			target = abstract instanceof TFile ? abstract : null;
 		} else {
 			const files = withQuestions

@@ -5,7 +5,7 @@ import { ensureExamPremiumFeature, PREMIUM_FEATURES } from "../services/premium/
 export function registerQBankMigrationCommand(plugin: WeaveExamPlugin): void {
 	plugin.addCommand({
 		id: "migrate-qbank-to-markdown",
-		name: "Weave Exam: Migrate .qbank files to Markdown",
+		name: "Migrate .qbank files to Markdown",
 		callback: () => {
 			if (!ensureExamPremiumFeature(plugin.app, PREMIUM_FEATURES.DOCUMENT_QUIZ)) {
 				return;

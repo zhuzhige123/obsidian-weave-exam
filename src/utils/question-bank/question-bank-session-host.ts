@@ -1,8 +1,5 @@
 import type { App, WorkspaceLeaf } from "obsidian";
-import {
-	VIEW_TYPE_DOCUMENT_QUIZ,
-	VIEW_TYPE_QUESTION_BANK,
-} from "../../constants/weave-session-view-types";
+import { VIEW_TYPE_DOCUMENT_QUIZ } from "../../constants/weave-session-view-types";
 import { logger } from "../logger";
 import { notifyStudySessionHostChanged } from "../study/study-session-host-revision";
 import { releaseActiveWorkspaceLeafBeforeDetach } from "../workspace-navigation";
@@ -11,7 +8,12 @@ type WorkspaceCompat = App["workspace"] & {
 	iterateAllLeaves?: (callback: (leaf: WorkspaceLeaf) => void) => void;
 };
 
-const EXAM_SESSION_VIEW_TYPES = new Set([VIEW_TYPE_QUESTION_BANK, VIEW_TYPE_DOCUMENT_QUIZ]);
+/** Legacy .qbank tab id — keep closing old leaves without importing the deprecated constant. */
+const LEGACY_QUESTION_BANK_VIEW_TYPE = "weave-question-bank-view";
+const EXAM_SESSION_VIEW_TYPES = new Set([
+	LEGACY_QUESTION_BANK_VIEW_TYPE,
+	VIEW_TYPE_DOCUMENT_QUIZ,
+]);
 
 function isExamSessionLeaf(leaf: WorkspaceLeaf): boolean {
 	try {

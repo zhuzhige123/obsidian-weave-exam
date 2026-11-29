@@ -3,6 +3,19 @@
  * overlay = 全屏浮层；modal = 居中可拖动窗口（见 StudySessionModalHost.svelte）
  */
 
+/** Temporary probe for env(safe-area-inset-*) measurement (see mobile-modal-bounds). */
+.weave-safe-area-probe {
+	position: fixed;
+	inset: 0;
+	width: 0;
+	height: 0;
+	pointer-events: none;
+	visibility: hidden;
+	z-index: -1;
+	padding-top: env(safe-area-inset-top, 0px);
+	padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+
 .weave-study-session-modal-mount {
 	position: fixed;
 	inset: 0;

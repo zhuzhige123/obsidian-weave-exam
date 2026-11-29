@@ -20,7 +20,7 @@ export async function openMdExamCardManagement(
 
 	const weave = getWeaveMainPlugin(app);
 	if (!weave) {
-		new Notice("请先启用 Weave Review，以在卡片管理中查看 md 试题源。");
+		new Notice("请先启用 Weave Review，以在卡片管理中查看 MD 试题源。");
 		return false;
 	}
 

@@ -239,7 +239,7 @@ export default class WeaveExamPlugin extends Plugin {
 
 		this.addCommand({
 			id: "open-md-exam-card-source",
-			name: "Weave Exam: md文件试题源",
+			name: "MD文件试题源",
 			icon: "clipboard-list",
 			callback: () => {
 				if (!this.ensurePremiumFeatureAccess(PREMIUM_FEATURES.DOCUMENT_QUIZ)) {
@@ -251,7 +251,7 @@ export default class WeaveExamPlugin extends Plugin {
 
 		this.addCommand({
 			id: "start-exam",
-			name: "Weave Exam: 解析并开始考试",
+			name: "解析并开始考试",
 			icon: "play",
 			callback: () => {
 				if (!this.ensurePremiumFeatureAccess(PREMIUM_FEATURES.DOCUMENT_QUIZ)) {
@@ -263,13 +263,13 @@ export default class WeaveExamPlugin extends Plugin {
 
 		this.addCommand({
 			id: "open-exam-settings",
-			name: "Weave Exam: 打开设置",
+			name: "打开设置",
 			callback: () => {
 				this.openExamSettings();
 			},
 		});
 
-		this.addRibbonIcon("clipboard-list", "md文件试题源", () => {
+		this.addRibbonIcon("clipboard-list", "MD文件试题源", () => {
 			if (!this.ensurePremiumFeatureAccess(PREMIUM_FEATURES.DOCUMENT_QUIZ)) {
 				return;
 			}

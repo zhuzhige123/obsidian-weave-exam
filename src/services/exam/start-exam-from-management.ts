@@ -93,13 +93,17 @@ export async function startExamFromManagementCardUuids(
 ): Promise<boolean> {
 	const entries = resolveExamMdManagementEntries(uuids);
 	if (entries.length === 0) {
-		new Notice("未找到所选试题，请重新加载 md 试题源后再试");
+		new Notice("未找到所选试题，请重新加载 MD 试题源后再试");
 		return false;
 	}
 
 	const byFile = groupEntriesByFile(entries);
 	const filePaths = [...byFile.keys()];
-	const primaryPath = filePaths[0]!;
+	const primaryPath = filePaths[0];
+	if (!primaryPath) {
+		new Notice("未找到所选试题，请重新加载 MD 试题源后再试");
+		return false;
+	}
 	const primaryAbstract = plugin.app.vault.getAbstractFileByPath(primaryPath);
 	if (!(primaryAbstract instanceof TFile)) {
 		new Notice("试题源文件已不存在，请重新选择数据源");
@@ -137,14 +141,19 @@ export async function startExamFromManagementCardUuids(
 				statsStorage,
 			});
 			for (let i = 0; i < remapped.length; i++) {
-				const card = cards[i]!;
+				const card = cards[i];
+				const remappedItem = remapped[i];
+				const fileEntry = fileEntries[i];
+				if (!card || !remappedItem || !fileEntry) {
+					continue;
+				}
 				card.metadata = {
 					...card.metadata,
-					documentQuizItemIndex: remapped[i]!.index,
+					documentQuizItemIndex: remappedItem.index,
 					documentQuizSourceFile: filePath,
-					documentQuizOriginalIndex: fileEntries[i]!.item.index,
+					documentQuizOriginalIndex: fileEntry.item.index,
 				};
-				sessionItems.push(remapped[i]!);
+				sessionItems.push(remappedItem);
 				sessionCards.push(card);
 			}
 		}

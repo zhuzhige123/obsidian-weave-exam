@@ -202,13 +202,15 @@ export class DirectoryUtils {
 
 		const tryRemoveDir = async (dir: string): Promise<boolean> => {
 			const attempts: Array<() => Promise<void>> = [];
-			if (typeof adapterWithDirOps.rmdir === "function") {
+			const rmdir = adapterWithDirOps.rmdir;
+			if (typeof rmdir === "function") {
 				// 先非递归，失败再 recursive（Obsidian/Windows 上空目录也常需 recursive）
-				attempts.push(() => adapterWithDirOps.rmdir!(dir, false));
-				attempts.push(() => adapterWithDirOps.rmdir!(dir, true));
+				attempts.push(() => rmdir(dir, false));
+				attempts.push(() => rmdir(dir, true));
 			}
-			if (typeof adapterWithDirOps.remove === "function") {
-				attempts.push(() => adapterWithDirOps.remove!(dir));
+			const remove = adapterWithDirOps.remove;
+			if (typeof remove === "function") {
+				attempts.push(() => remove(dir));
 			}
 
 			let lastError: unknown;

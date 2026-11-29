@@ -729,7 +729,7 @@ export class TestSessionManager {
 			}
 
 			if (!isStagingBankId(bankId) && this.bankService?.getQuestionsByBank) {
-				const questions = (await this.bankService.getQuestionsByBank(bankId)) as Card[];
+				const questions = await this.bankService.getQuestionsByBank(bankId);
 				return this.restoreSessionSync(persisted, questions);
 			}
 

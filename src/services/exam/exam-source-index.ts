@@ -42,7 +42,11 @@ export function resolveVaultAbstractByPath(
 	let current: TFolder = app.vault.getRoot();
 
 	for (let i = 0; i < segments.length; i++) {
-		const want = segments[i]!.toLowerCase();
+		const segment = segments[i];
+		if (!segment) {
+			return null;
+		}
+		const want = segment.toLowerCase();
 		const child = current.children.find((entry) => entry.name.toLowerCase() === want);
 		if (!child) {
 			return null;

@@ -92,8 +92,10 @@
         : Math.max(1, layer.clientHeight || window.innerHeight || 1);
       canvas.width = Math.floor(w * dpr);
       canvas.height = Math.floor(h * dpr);
-      canvas.style.width = `${w}px`;
-      canvas.style.height = `${h}px`;
+      canvas.setCssProps({
+        width: `${w}px`,
+        height: `${h}px`,
+      });
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
       return { w, h };
     };

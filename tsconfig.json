@@ -1,50 +1,39 @@
 {
-  "extends": "@tsconfig/svelte/tsconfig.json",
-  "compilerOptions": {
-    "allowJs": true,
-    "checkJs": true,
-    "esModuleInterop": true,
-    "forceConsistentCasingInFileNames": true,
-    "resolveJsonModule": true,
-    "allowArbitraryExtensions": true,
-    "skipLibCheck": true,
-    "sourceMap": true,
-    "strict": true,
-    "moduleResolution": "bundler",
-    "target": "ES2022",
-    "lib": [
-      "ES2022",
-      "DOM",
-      "DOM.Iterable"
-    ],
-    "verbatimModuleSyntax": false,
-    "types": [
-      "svelte",
-      "node"
-    ]
-  },
-  "include": [
-    "src/**/*.d.ts",
-    "src/**/*.ts",
-    "src/**/*.svelte"
-  ],
-  "exclude": [
-    "src/demo/**",
-    "src/tests/**",
-    "src/test-integration.ts",
-    "dist/**",
-    "src/**/*.test.ts",
-    "src/**/*.spec.ts",
-    "src/**/__tests__/**",
-    "src/services/epub-integration/vendor/**",
-    "src/services/editor/EmbeddableEditorManager.ts",
-    "src/services/editor/DetachedLeafEditor.ts",
-    "src/services/editor/DetachedEditorBufferPool.ts",
-    "src/services/editor/workspace-hidden-leaf.ts",
-    "src/services/editor/editor-temp-file-policy.ts",
-    "src/services/editor/document-properties-visibility.ts",
-    "src/services/editor/EditorContextManager.ts",
-    "src/services/editor/detached-editor-active-owner.ts",
-    "src/services/editor/embedded-mobile-keyboard-layout.ts"
-  ]
+	"extends": "@tsconfig/svelte/tsconfig.json",
+	"compilerOptions": {
+		"allowJs": true,
+		"checkJs": true,
+		"esModuleInterop": true,
+		"forceConsistentCasingInFileNames": true,
+		"resolveJsonModule": true,
+		"allowArbitraryExtensions": true,
+		"skipLibCheck": true,
+		"sourceMap": true,
+		"strict": true,
+		"moduleResolution": "bundler",
+		"target": "ES2022",
+		"lib": ["ES2022", "DOM", "DOM.Iterable"],
+		"verbatimModuleSyntax": false,
+		"types": ["svelte", "node", "bun-types", "vitest/globals"]
+	},
+	"include": ["src/**/*.d.ts", "src/**/*.ts", "src/**/*.svelte"],
+	"exclude": [
+		"src/demo/**",
+		"src/tests/**",
+		"src/test-integration.ts",
+		"dist/**",
+		"src/**/*.test.ts",
+		"src/**/*.spec.ts",
+		"src/**/__tests__/**",
+		"src/services/epub-integration/vendor/**",
+		"src/services/editor/EmbeddableEditorManager.ts",
+		"src/services/editor/DetachedLeafEditor.ts",
+		"src/services/editor/DetachedEditorBufferPool.ts",
+		"src/services/editor/workspace-hidden-leaf.ts",
+		"src/services/editor/editor-temp-file-policy.ts",
+		"src/services/editor/document-properties-visibility.ts",
+		"src/services/editor/EditorContextManager.ts",
+		"src/services/editor/detached-editor-active-owner.ts",
+		"src/services/editor/embedded-mobile-keyboard-layout.ts"
+	]
 }

@@ -43,7 +43,7 @@ export class ExamSourcePickerModal extends Modal {
 	}
 
 	onOpen(): void {
-		this.setTitle("选择 md 试题源");
+		this.setTitle("选择 MD 试题源");
 		applyWeaveModalAccentTitle(this.titleEl, ACCENT);
 		configureWeaveObsidianModalLayout(this, {
 			modalClass: "weave-exam-source-picker-modal",

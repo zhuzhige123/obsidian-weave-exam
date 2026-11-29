@@ -9,15 +9,16 @@ import { isRecord } from "../typed-json";
  * - 不限时时两者均清空
  */
 export function normalizeQuestionBankModeConfig(
-	config: QuestionBankModeConfig | null | undefined
+	config: QuestionBankModeConfig | Partial<QuestionBankModeConfig> | null | undefined
 ): QuestionBankModeConfig {
+	const source = config ?? {};
 	const next: QuestionBankModeConfig = {
-		...(config ?? {}),
-		examTimeLimit: { ...(config?.examTimeLimit ?? {}) },
-		options: config?.options ? { ...config.options } : config?.options,
-		customQuestionCount: config?.customQuestionCount
-			? { ...config.customQuestionCount }
-			: config?.customQuestionCount,
+		...source,
+		examTimeLimit: { ...(source.examTimeLimit ?? {}) },
+		options: source.options ? { ...source.options } : source.options,
+		customQuestionCount: source.customQuestionCount
+			? { ...source.customQuestionCount }
+			: source.customQuestionCount,
 	};
 
 	let minutes: number | undefined;
@@ -50,6 +51,10 @@ export function getExamTimeLimitMinutes(
 	return typeof minutes === "number" && minutes > 0 ? minutes : undefined;
 }
 
+function asPartialModeConfig(value: object): Partial<QuestionBankModeConfig> {
+	return value;
+}
+
 /** 读取题组已保存的考试模式配置（若有） */
 export function readBankModeConfig(bank: Deck | null | undefined): QuestionBankModeConfig | null {
 	if (!bank?.metadata || !isRecord(bank.metadata)) {
@@ -59,9 +64,7 @@ export function readBankModeConfig(bank: Deck | null | undefined): QuestionBankM
 	if (!isRecord(metadataConfig) || !isRecord(metadataConfig.modeConfig)) {
 		return null;
 	}
-	return normalizeQuestionBankModeConfig(
-		metadataConfig.modeConfig as QuestionBankModeConfig
-	);
+	return normalizeQuestionBankModeConfig(asPartialModeConfig(metadataConfig.modeConfig));
 }
 
 export function createDefaultQuestionBankModeConfig(): QuestionBankModeConfig {

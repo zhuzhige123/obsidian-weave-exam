@@ -1,4 +1,4 @@
-import type { TFile } from "obsidian";
+import { normalizePath, TFile } from "obsidian";
 import type WeaveExamPlugin from "../../main";
 import { runDocumentQuizFlow } from "../document-quiz/DocumentQuizFlow";
 import { migrateSelectedQBanksToMarkdown } from "../migration/qbank-to-md-migration";
@@ -28,6 +28,11 @@ export class WeaveExamOfficialApiFacade {
 
 	getPluginId(): string {
 		return "weave-exam";
+	}
+
+	/** Vault folder for AI / migration exam Markdown output (default weave/exam). */
+	getExamMdOutputFolder(): string {
+		return normalizePath(this.plugin.settings.examMdOutputFolder || "weave/exam");
 	}
 
 	private ensurePremium(featureId: string = PREMIUM_FEATURES.DOCUMENT_QUIZ): boolean {
@@ -166,8 +171,8 @@ export class WeaveExamOfficialApiFacade {
 		await this.plugin.requireExamRuntime();
 		if (options?.filePath) {
 			const file = this.plugin.app.vault.getAbstractFileByPath(options.filePath);
-			if (file) {
-				await this.plugin.app.workspace.getLeaf(false).openFile(file as TFile);
+			if (file instanceof TFile) {
+				await this.plugin.app.workspace.getLeaf(false).openFile(file);
 			}
 		}
 		await runDocumentQuizFlow(this.plugin, {
@@ -194,6 +199,82 @@ export class WeaveExamOfficialApiFacade {
 		importantOnly?: boolean;
 	}): Promise<unknown[]> {
 		return listExamScheduleBridgeEvents(this.plugin, options);
+	}
+
+	/**
+	 * Important Schedule bridge: mutate exam plans owned by weave-exam.
+	 */
+	async getExamPlanSession(params: {
+		planId: string;
+		sessionId: string;
+	}): Promise<{ dateKey: string; timeOfDay: string | null } | null> {
+		const planId = String(params.planId || "").trim();
+		const sessionId = String(params.sessionId || "").trim();
+		if (!planId || !sessionId) {
+			return null;
+		}
+		const planService = await this.plugin.ensureExamPlanService();
+		const plan = planService.getPlanById(planId);
+		const session = plan?.sessions.find((item) => item.id === sessionId);
+		if (!session) {
+			return null;
+		}
+		return {
+			dateKey: session.dateKey,
+			timeOfDay: session.timeOfDay ?? null,
+		};
+	}
+
+	async deleteExamPlanSession(params: {
+		planId: string;
+		sessionId: string;
+	}): Promise<{ ok: boolean; reason?: string }> {
+		const planId = String(params.planId || "").trim();
+		const sessionId = String(params.sessionId || "").trim();
+		if (!planId || !sessionId) {
+			return { ok: false, reason: "invalid_params" };
+		}
+		const planService = await this.plugin.ensureExamPlanService();
+		await planService.deleteSession(planId, sessionId);
+		this.plugin.app.workspace.trigger("Weave:data-changed");
+		return { ok: true };
+	}
+
+	async deleteExamPlan(params: {
+		planId: string;
+	}): Promise<{ ok: boolean; reason?: string }> {
+		const planId = String(params.planId || "").trim();
+		if (!planId) {
+			return { ok: false, reason: "invalid_params" };
+		}
+		const planService = await this.plugin.ensureExamPlanService();
+		await planService.deletePlanById(planId);
+		this.plugin.app.workspace.trigger("Weave:data-changed");
+		return { ok: true };
+	}
+
+	async updateExamPlanSessionSchedule(params: {
+		planId: string;
+		sessionId: string;
+		dateKey: string;
+		timeOfDay: string | null;
+	}): Promise<{ ok: boolean; reason?: string }> {
+		const planId = String(params.planId || "").trim();
+		const sessionId = String(params.sessionId || "").trim();
+		const dateKey = String(params.dateKey || "").trim();
+		if (!planId || !sessionId || !dateKey) {
+			return { ok: false, reason: "invalid_params" };
+		}
+		const planService = await this.plugin.ensureExamPlanService();
+		const updated = await planService.updateSessionSchedule(planId, sessionId, {
+			dateKey,
+			timeOfDay: params.timeOfDay,
+		});
+		if (!updated) {
+			return { ok: false, reason: "not_found" };
+		}
+		this.plugin.app.workspace.trigger("Weave:data-changed");
+		return { ok: true };
 	}
 
 	/**

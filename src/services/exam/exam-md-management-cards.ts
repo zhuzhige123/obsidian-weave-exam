@@ -136,14 +136,18 @@ export async function loadExamMdManagementCards(
 		});
 
 		for (let i = 0; i < remapped.length; i++) {
-			const item = remapped[i]!;
-			const card = cards[i]!;
+			const item = remapped[i];
+			const card = cards[i];
+			const enrichedItem = enriched[i];
+			if (!item || !card || !enrichedItem) {
+				continue;
+			}
 			// Preserve original per-file index in metadata for writeback.
 			card.metadata = {
 				...card.metadata,
 				documentQuizItemIndex: item.index,
 				documentQuizSourceFile: note.path,
-				documentQuizOriginalIndex: enriched[i]!.index,
+				documentQuizOriginalIndex: enrichedItem.index,
 			};
 			allCards.push(card);
 			allItems.push(item);
@@ -153,7 +157,7 @@ export async function loadExamMdManagementCards(
 				item: {
 					...item,
 					// Keep original index for stats / writeback keyed by block.
-					index: enriched[i]!.index,
+					index: enrichedItem.index,
 				},
 			});
 		}

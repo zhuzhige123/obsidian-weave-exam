@@ -107,7 +107,7 @@ export class QBankToMdMigrationModal extends Modal {
 			.setClass("weave-exam-qbank-migrate-output-setting")
 			.addText((text) => {
 				text
-					.setPlaceholder("weave/exam")
+					.setPlaceholder("Output folder path")
 					.setValue(this.plugin.settings.examMdOutputFolder || "weave/exam")
 					.inputEl.id = "weave-exam-qbank-migrate-out";
 				text.inputEl.addClass("weave-exam-qbank-migrate-output-input");

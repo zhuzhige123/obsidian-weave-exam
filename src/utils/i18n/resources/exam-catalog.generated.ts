@@ -1,4 +1,3 @@
-/* eslint-disable */
 /** Auto-generated exam i18n catalog. Do not edit by hand — run scripts/generate-exam-i18n-slim.mts */
 import type { SupportedLanguage, TranslationKey } from "../types";
 

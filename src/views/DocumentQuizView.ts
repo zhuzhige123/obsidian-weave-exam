@@ -2,6 +2,7 @@ import { ItemView, Platform, WorkspaceLeaf } from "obsidian";
 import type { unmount } from "svelte";
 import type { WeavePlugin } from "../main";
 import { VIEW_TYPE_DOCUMENT_QUIZ } from "../constants/weave-session-view-types";
+import type { QuestionBankViewHost } from "../types/question-bank-view-host";
 import { i18n } from "../utils/i18n";
 import { logger } from "../utils/logger";
 import { revealLeaf } from "../utils/workspace-navigation";
@@ -15,7 +16,7 @@ type DocumentQuizViewState = {
 type ItemViewSetStateResult = Parameters<ItemView["setState"]>[1];
 type MountedComponent = Parameters<typeof unmount>[0];
 
-export class DocumentQuizView extends ItemView {
+export class DocumentQuizView extends ItemView implements QuestionBankViewHost {
 	private component: MountedComponent | null = null;
 	private plugin: WeavePlugin;
 	private sessionId: string | undefined;
@@ -89,6 +90,10 @@ export class DocumentQuizView extends ItemView {
 		return this.sessionId;
 	}
 
+	close(_options?: { force?: boolean }): void {
+		void this.leaf.detach();
+	}
+
 	private async ensureComponentMounted(): Promise<void> {
 		if (!this.sessionId || this.component) {
 			return;
@@ -121,7 +126,7 @@ export class DocumentQuizView extends ItemView {
 				props: {
 					plugin: this.plugin,
 					sessionId: this.sessionId,
-					viewInstance: this as unknown as import("../types/question-bank-view-host").QuestionBankViewHost,
+					viewInstance: this,
 					onClose: () => {
 						void this.leaf.detach();
 					},

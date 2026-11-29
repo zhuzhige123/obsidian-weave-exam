@@ -31,6 +31,14 @@ type OfficialApiHost = {
 	weaveDomainService?: WeaveDomainCardApi | null;
 };
 
+function isWeaveDomainCardApi(value: unknown): value is WeaveDomainCardApi {
+	return typeof value === "object" && value !== null;
+}
+
+function isOfficialApiHost(value: unknown): value is OfficialApiHost {
+	return typeof value === "object" && value !== null;
+}
+
 function pickOfficialApiFromHost(host: OfficialApiHost | null): WeaveDomainCardApi | null {
 	if (!host) {
 		return null;
@@ -38,7 +46,7 @@ function pickOfficialApiFromHost(host: OfficialApiHost | null): WeaveDomainCardA
 	if (isCallable(host.getOfficialAPI)) {
 		try {
 			const api = host.getOfficialAPI();
-			if (api && typeof api === "object") {
+			if (isWeaveDomainCardApi(api)) {
 				return api;
 			}
 		} catch (error) {
@@ -46,14 +54,15 @@ function pickOfficialApiFromHost(host: OfficialApiHost | null): WeaveDomainCardA
 		}
 	}
 	const legacy = readUnknownProperty(host, "weaveDomainService");
-	if (legacy && typeof legacy === "object") {
-		return legacy as WeaveDomainCardApi;
+	if (isWeaveDomainCardApi(legacy)) {
+		return legacy;
 	}
 	return null;
 }
 
 export function resolveWeaveDomainAPI(app: App): WeaveDomainCardApi | null {
-	const host = getLegacyWeavePlugin(app) as OfficialApiHost | null;
+	const plugin = getLegacyWeavePlugin(app);
+	const host = isOfficialApiHost(plugin) ? plugin : null;
 	const api = pickOfficialApiFromHost(host);
 	if (!api) {
 		logger.debug(`[Exam] Weave Review (${WEAVE_MAIN_PLUGIN_ID}) Official API unavailable`);

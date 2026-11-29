@@ -173,7 +173,7 @@ function findBlockRefAnchors(containerEl: HTMLElement): BlockRefAnchor[] {
 
 	// 题尾 ^blockId 定义：阅读视图挂在元素的 data-block-id 上（主路径）
 	for (const el of containerEl.querySelectorAll("[data-block-id]")) {
-		if (!(el instanceof HTMLElement)) {
+		if (!el.instanceOf(HTMLElement)) {
 			continue;
 		}
 		const blockId = (el.getAttribute("data-block-id") || "").trim();
@@ -193,7 +193,7 @@ function findBlockRefAnchors(containerEl: HTMLElement): BlockRefAnchor[] {
 		}
 
 		const anchorEl = link.closest(BLOCK_ANCHOR_SELECTOR);
-		if (!(anchorEl instanceof HTMLElement) || !containerEl.contains(anchorEl)) {
+		if (!anchorEl?.instanceOf(HTMLElement) || !containerEl.contains(anchorEl)) {
 			continue;
 		}
 
@@ -216,7 +216,7 @@ function replaceVisibleStatsCommentNodes(
 ): void {
 	const candidates = containerEl.querySelectorAll(BLOCK_ANCHOR_SELECTOR);
 	for (const node of candidates) {
-		if (!(node instanceof HTMLElement)) {
+		if (!node.instanceOf(HTMLElement)) {
 			continue;
 		}
 		if (node.classList.contains(DOC_QUIZ_STATS_PILL_CLASS)) {
@@ -244,7 +244,7 @@ function replaceVisibleStatsCommentNodes(
 function findNearestPrecedingBlockId(el: HTMLElement): string | undefined {
 	let current: Element | null = el.previousElementSibling;
 	while (current) {
-		if (current instanceof HTMLElement) {
+		if (current.instanceOf(HTMLElement)) {
 			if (current.classList.contains(DOC_QUIZ_STATS_PILL_CLASS)) {
 				const fromPill = current.getAttribute("data-weave-doc-quiz-block-id");
 				if (fromPill) {
@@ -256,7 +256,7 @@ function findNearestPrecedingBlockId(el: HTMLElement): string | undefined {
 				return direct;
 			}
 			const nested = current.querySelector("[data-block-id]");
-			if (nested instanceof HTMLElement) {
+			if (nested?.instanceOf(HTMLElement)) {
 				const nestedId = (nested.getAttribute("data-block-id") || "").trim();
 				if (nestedId) {
 					return nestedId;

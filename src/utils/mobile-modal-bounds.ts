@@ -152,21 +152,10 @@ function measureSafeAreaInsets(): { top: number; bottom: number } {
 		return cachedSafeAreaInsets;
 	}
 
-	const probe = activeDocument.createElement("div");
-	probe.dataset.weaveSafeAreaProbe = "true";
-	probe.style.cssText = [
-		"position: fixed",
-		"inset: 0",
-		"width: 0",
-		"height: 0",
-		"pointer-events: none",
-		"visibility: hidden",
-		"z-index: -1",
-		"padding-top: env(safe-area-inset-top, 0px)",
-		"padding-bottom: env(safe-area-inset-bottom, 0px)",
-	].join(";");
-
-	activeDocument.body.appendChild(probe);
+	const probe = activeDocument.body.createDiv({
+		cls: "weave-safe-area-probe",
+		attr: { "data-weave-safe-area-probe": "true" },
+	});
 
 	const computedStyle = window.getComputedStyle(probe);
 	const insets = {
@@ -483,9 +472,9 @@ export function applyFullscreenOverlaySafeInsets(mountEl: HTMLElement): void {
 	}
 
 	const insets = measureFullscreenOverlaySafeInsets();
+	// Dynamic measured insets only — box-sizing lives on .weave-study-session-modal-mount--overlay in CSS.
 	mountEl.style.setProperty("--weave-overlay-safe-top", `${insets.top}px`);
 	mountEl.style.setProperty("--weave-overlay-safe-bottom", `${insets.bottom}px`);
-	mountEl.style.boxSizing = "border-box";
 }
 
 /**

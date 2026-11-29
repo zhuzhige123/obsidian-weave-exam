@@ -383,7 +383,7 @@ async function discoverRawQBankPaths(plugin: WeaveExamPlugin): Promise<Set<strin
 		normalizePath(
 			`${plugin.settings.weaveParentFolder || ""}/weave/question-bank`.replace(/^\//, "")
 		),
-	].filter((root) => Boolean(root && root !== "/weave/question-bank")) as string[];
+	].filter((root): root is string => Boolean(root && root !== "/weave/question-bank"));
 
 	for (const root of roots) {
 		await listQBankFilesRecursive(plugin, root, discovered);

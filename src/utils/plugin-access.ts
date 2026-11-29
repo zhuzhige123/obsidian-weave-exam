@@ -21,6 +21,10 @@ type CompatiblePlugin = {
 	getEffectiveLicenseState?: () => { activeLicenses?: LicenseInfo[] };
 };
 
+function isCompatiblePlugin(value: unknown): value is CompatiblePlugin {
+	return typeof value === "object" && value !== null;
+}
+
 function getPluginById(
 	app: PluginLookupApp | undefined,
 	pluginId: string,
@@ -30,9 +34,7 @@ function getPluginById(
 	}
 
 	const plugin = app.plugins.getPlugin(pluginId);
-	return plugin && typeof plugin === "object"
-		? (plugin as CompatiblePlugin)
-		: null;
+	return isCompatiblePlugin(plugin) ? plugin : null;
 }
 
 export function getLegacyWeavePlugin(

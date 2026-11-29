@@ -39,13 +39,25 @@ export default defineConfig([
 			"obsidianmd/ui/sentence-case": [
 				"error",
 				{
-					brands: ["Weave", "Obsidian", "Markdown", "EPUB", "PDF++", "IRDeck", "Canvas"],
+					brands: [
+						"Weave",
+						"Weave Review",
+						"Obsidian",
+						"Markdown",
+						"EPUB",
+						"PDF++",
+						"IRDeck",
+						"Canvas",
+						"Review",
+						"Exam",
+					],
 					acronyms: [
 						"AI",
 						"API",
 						"HTTP",
 						"HTTPS",
 						"IR",
+						"MD",
 						"PDF",
 						"UUID",
 						"URL",

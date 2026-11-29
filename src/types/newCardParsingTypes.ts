@@ -609,19 +609,31 @@ export function createEmptyFolderDeckMapping(): FolderDeckMapping {
 	};
 }
 
+/** Persisted legacy shape — read via bag to avoid deprecated-field lint during migration. */
+type LegacyFolderDeckCountBag = {
+	cardCount?: number;
+	fileCount?: number;
+};
+
+function asLegacyCountBag(mapping: object): LegacyFolderDeckCountBag {
+	return mapping as LegacyFolderDeckCountBag;
+}
+
 /** 读取映射行上的卡片数量（兼容旧 fileCount 字段） */
 export function getFolderDeckMappingCardCount(
-	mapping: Pick<FolderDeckMapping, "cardCount" | "fileCount">
+	mapping: Pick<FolderDeckMapping, "cardCount"> | LegacyFolderDeckCountBag
 ): number | undefined {
-	if (mapping.cardCount !== undefined) {
-		return mapping.cardCount;
+	const bag = asLegacyCountBag(mapping);
+	if (bag.cardCount !== undefined) {
+		return bag.cardCount;
 	}
-	return typeof mapping.fileCount === "number" ? mapping.fileCount : undefined;
+	return typeof bag.fileCount === "number" ? bag.fileCount : undefined;
 }
 
 function omitLegacyFileCount(mapping: FolderDeckMapping): FolderDeckMapping {
-	const { fileCount: _legacyFileCount, ...rest } = mapping;
-	return rest;
+	const bag = { ...asLegacyCountBag(mapping) };
+	delete bag.fileCount;
+	return bag as FolderDeckMapping;
 }
 
 /** 规范化单条映射：统一 path、迁移 fileCount → cardCount */
@@ -638,8 +650,9 @@ export function normalizeFolderDeckMapping(mapping: FolderDeckMapping): {
 		changed = true;
 	}
 
-	if (next.cardCount === undefined && typeof next.fileCount === "number") {
-		next = { ...next, cardCount: next.fileCount };
+	const legacyCount = asLegacyCountBag(next).fileCount;
+	if (next.cardCount === undefined && typeof legacyCount === "number") {
+		next = { ...next, cardCount: legacyCount };
 		changed = true;
 	}
 
