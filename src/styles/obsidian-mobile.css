@@ -1,0 +1,1392 @@
+/**
+ * Weave 插件 Obsidian 移动端样式
+ * 
+ * 🎯 设计原则：
+ * - 此文件仅包含全局规则和设计令牌
+ * - 组件特定样式应迁移到各自的 Svelte 组件内
+ * - 使用 Obsidian 设备类（body.is-mobile/is-phone/is-tablet）而非媒体查询
+ * 
+ * Obsidian 设备类：
+ * - body.is-mobile: 所有移动设备（手机+平板）
+ * - body.is-phone: 仅手机
+ * - body.is-tablet: 仅平板
+ * 
+ * 调试方法：
+ * 在 Obsidian 开发者工具控制台执行：
+ * - this.app.emulateMobile(true)  // 启用移动端模拟
+ * - this.app.emulateMobile(false) // 禁用移动端模拟
+ */
+
+/* ==================== 移动端设计令牌 (.is-mobile) ==================== */
+
+body.is-mobile .weave-main-editor-mode,
+body.is-mobile .weave-create-card-modal-container,
+body.is-mobile .resizable-modal.weave-create-card-modal,
+body.is-mobile .weave-edit-card-modal-container,
+body.is-mobile .weave-view-card-modal-container,
+body.is-mobile .weave-modal-container,
+body.is-mobile .weave-modal-backdrop,
+body.is-mobile .weave-modal-overlay,
+body.is-mobile .weave-modal-content {
+  /* 编辑器内容区：移动端减少左右留白，提高有效行宽 */
+  --weave-editor-padding-y: 14px;
+  --weave-editor-padding-x: 12px;
+}
+
+body.is-phone .weave-main-editor-mode,
+body.is-phone .weave-create-card-modal-container,
+body.is-phone .resizable-modal.weave-create-card-modal,
+body.is-phone .weave-edit-card-modal-container,
+body.is-phone .weave-view-card-modal-container,
+body.is-phone .weave-modal-container,
+body.is-phone .weave-modal-backdrop,
+body.is-phone .weave-modal-overlay,
+body.is-phone .weave-modal-content {
+  /* 手机上进一步减少左右留白 */
+  --weave-editor-padding-y: 12px;
+  --weave-editor-padding-x: 10px;
+}
+
+body.is-mobile.weave-line-numbers-on .weave-main-editor-mode,
+body.is-mobile.weave-line-numbers-on .weave-create-card-modal-container,
+body.is-mobile.weave-line-numbers-on .resizable-modal.weave-create-card-modal,
+body.is-mobile.weave-line-numbers-on .weave-edit-card-modal-container,
+body.is-mobile.weave-line-numbers-on .weave-view-card-modal-container,
+body.is-mobile.weave-line-numbers-on .weave-modal-container,
+body.is-mobile.weave-line-numbers-on .weave-modal-backdrop,
+body.is-mobile.weave-line-numbers-on .weave-modal-overlay,
+body.is-mobile.weave-line-numbers-on .weave-modal-content {
+  --weave-editor-padding-x: 10px;
+  --weave-editor-padding-left: 6px;
+  --weave-editor-padding-right: 10px;
+}
+
+body.is-phone.weave-line-numbers-on .weave-main-editor-mode,
+body.is-phone.weave-line-numbers-on .weave-create-card-modal-container,
+body.is-phone.weave-line-numbers-on .resizable-modal.weave-create-card-modal,
+body.is-phone.weave-line-numbers-on .weave-edit-card-modal-container,
+body.is-phone.weave-line-numbers-on .weave-view-card-modal-container,
+body.is-phone.weave-line-numbers-on .weave-modal-container,
+body.is-phone.weave-line-numbers-on .weave-modal-backdrop,
+body.is-phone.weave-line-numbers-on .weave-modal-overlay,
+body.is-phone.weave-line-numbers-on .weave-modal-content {
+  --weave-editor-padding-x: 8px;
+  --weave-editor-padding-left: 4px;
+  --weave-editor-padding-right: 8px;
+}
+
+body.is-mobile.weave-line-numbers-on .inline-editor-container .cm-lineNumbers .cm-gutterElement,
+body.is-mobile.weave-line-numbers-on .embedded-editor-host .cm-lineNumbers .cm-gutterElement,
+body.is-mobile.weave-line-numbers-on .embedded-editor-container .cm-lineNumbers .cm-gutterElement,
+body.is-mobile.weave-line-numbers-on .obsidian-editor-container .cm-lineNumbers .cm-gutterElement {
+  min-width: 3ch;
+  padding-right: 4px;
+}
+
+body.is-phone.weave-line-numbers-on .inline-editor-container .cm-lineNumbers .cm-gutterElement,
+body.is-phone.weave-line-numbers-on .embedded-editor-host .cm-lineNumbers .cm-gutterElement,
+body.is-phone.weave-line-numbers-on .embedded-editor-container .cm-lineNumbers .cm-gutterElement,
+body.is-phone.weave-line-numbers-on .obsidian-editor-container .cm-lineNumbers .cm-gutterElement {
+  min-width: 2.5ch;
+  padding-right: 3px;
+}
+
+body.is-mobile.weave-line-numbers-on .inline-editor-container .cm-gutters,
+body.is-mobile.weave-line-numbers-on .embedded-editor-host .cm-gutters,
+body.is-mobile.weave-line-numbers-on .embedded-editor-container .cm-gutters,
+body.is-mobile.weave-line-numbers-on .obsidian-editor-container .cm-gutters {
+  padding-left: calc(env(safe-area-inset-left, 0px) + 6px);
+}
+
+body.is-phone.weave-line-numbers-on .inline-editor-container .cm-gutters,
+body.is-phone.weave-line-numbers-on .embedded-editor-host .cm-gutters,
+body.is-phone.weave-line-numbers-on .embedded-editor-container .cm-gutters,
+body.is-phone.weave-line-numbers-on .obsidian-editor-container .cm-gutters {
+  padding-left: calc(env(safe-area-inset-left, 0px) + 4px);
+}
+
+body.is-mobile .weave-app {
+  /* 间距令牌 */
+  --weave-container-padding: var(--weave-mobile-spacing-container, 8px);
+  --weave-space-md: var(--weave-mobile-spacing-md, 0.625rem);
+  --weave-space-lg: var(--weave-mobile-spacing-lg, 0.875rem);
+  
+  /* 编辑器内容区：移动端减少左右留白，提高有效行宽 */
+  --weave-editor-padding-y: 14px;
+  --weave-editor-padding-x: 12px;
+  
+  /* 字体令牌 */
+  --weave-font-size-base: var(--weave-mobile-font-base, 0.875rem);
+  --weave-font-size-sm: var(--weave-mobile-font-sm, 0.75rem);
+  
+  /* 触控目标令牌 */
+  --weave-touch-target-min: var(--weave-mobile-touch-min, 44px);
+  --weave-touch-target-primary: var(--weave-mobile-touch-primary, 48px);
+}
+
+body.is-phone .weave-app {
+  --weave-container-padding: var(--weave-mobile-spacing-container-phone, 4px);
+  --weave-font-size-base: var(--weave-mobile-font-base-phone, 0.8125rem);
+  
+  /* 手机上进一步减少左右留白 */
+  --weave-editor-padding-y: 12px;
+  --weave-editor-padding-x: 10px;
+}
+
+body.is-tablet .weave-app {
+  --weave-container-padding: var(--weave-mobile-spacing-container-tablet, 12px);
+  --weave-space-md: 0.75rem;
+  --weave-space-lg: 1rem;
+}
+
+/* ==================== 全局触控目标规则 ==================== */
+
+/* 所有按钮保持最小 44px 触控目标（Apple HIG 标准） */
+body.is-mobile .weave-app .weave-button,
+body.is-mobile .weave-app .weave-card-action,
+body.is-mobile .weave-app button:not(.clickable-icon):not(.category-dot):not(.view-dot):not(.view-type-dot):not(.sidebar-dot):not(.benefit-dot):not(.list-item-indicator):not(.action-menu-item):not(.mobile-menu-trigger):not(.mobile-search-btn):not(.weave-toolbar-control):not(.weave-toolbar-tab):not(.weave-source-link):not(.card-attribute):not(.weave-card-table-tag):not(.weave-card-table-tag-more):not(.weave-card-table-tag-add):not(.weave-card-table-priority):not(.weave-card-table-front):not(.weave-card-table-deck):not(.weave-card-table-th):not(.weave-card-table-group):not(.weave-card-table-row-menu):not(.ws-reading-item__main):not(.ai-chat-send) {
+  min-height: var(--weave-touch-target-min);
+  min-width: var(--weave-touch-target-min);
+}
+
+/* 彩色圆点：不参与 44px 最小触控盒。视觉尺寸由组件内的实心色块决定，不靠空按钮的宽高。 */
+body.is-mobile .weave-app .category-dot,
+body.is-mobile .weave-app .view-dot,
+body.is-mobile .weave-app .view-type-dot,
+body.is-mobile .weave-app .benefit-dot,
+body.is-mobile .weave-app .sidebar-dot {
+  min-height: auto;
+  min-width: auto;
+}
+
+/* 列表项指示器：使用组件内定义的 18px 尺寸 */
+body.is-mobile .weave-app .list-item-indicator {
+  min-height: auto;
+  min-width: auto;
+}
+
+/* 主要操作按钮使用更大尺寸（Material Design 标准） */
+body.is-mobile .weave-app .weave-button.primary,
+body.is-mobile .weave-app .study-btn {
+  min-height: var(--weave-touch-target-primary);
+}
+
+/* ==================== 全局显示/隐藏规则 ==================== */
+
+body.is-mobile .weave-app .weave-hide-mobile,
+body.is-mobile .weave-app .hide-on-mobile {
+  display: none;
+}
+
+.weave-show-mobile-only {
+  display: none;
+}
+
+body.is-mobile .weave-app .weave-show-mobile-only {
+  display: flex;
+}
+
+/* ==================== 全局输入框规则 ==================== */
+
+/* 防止 iOS 自动缩放（必须 >= 16px） */
+body.is-mobile .weave-app input,
+body.is-mobile .weave-app select,
+body.is-mobile .weave-app textarea {
+  font-size: 16px;
+}
+
+/* ==================== 全局排版规则 ==================== */
+
+body.is-mobile .weave-app .page-title,
+body.is-mobile .weave-app .section-title {
+  font-size: 1.125rem;
+}
+
+/* ==================== 全局布局规则 ==================== */
+
+body.is-mobile .weave-app .card-grid {
+  grid-template-columns: 1fr;
+  gap: 8px;
+}
+
+/* ==================== 全局工具栏规则 ==================== */
+
+body.is-mobile .weave-app .toolbar,
+body.is-mobile .weave-app .header-actions {
+  gap: 4px;
+  padding: 8px;
+}
+
+body.is-mobile .weave-app .toolbar-button {
+  padding: 6px 8px;
+  font-size: 0.75rem;
+}
+
+body.is-mobile .weave-app .search-input,
+body.is-mobile .weave-app .toolbar-search-input {
+  min-width: 120px;
+  max-width: 100%;
+}
+
+/* ==================== 全局设置界面规则 ==================== */
+
+/* 防止文字竖排 */
+body.is-phone .weave-settings .setting-item-name,
+body.is-phone .weave-settings .setting-item-description,
+body.is-phone .weave-settings .weave-setting-label,
+body.is-phone .weave-settings label,
+body.is-phone .weave-settings .desc,
+body.is-phone .weave-settings .label-with-desc label,
+body.is-phone .weave-settings .label-with-desc .desc {
+  writing-mode: horizontal-tb;
+  text-orientation: mixed;
+  white-space: normal;
+  word-wrap: break-word;
+  overflow-wrap: break-word;
+}
+
+/* 📱 手机端：描述文字使用更小字体，主次分明 */
+body.is-phone .weave-settings .setting-description,
+body.is-phone .weave-settings .setting-item-description,
+body.is-phone .weave-settings .desc,
+body.is-phone .weave-settings .label-with-desc .desc {
+  font-size: 0.75rem;
+  line-height: 1.35;
+  color: var(--text-muted);
+  margin-top: 0.25rem;
+}
+
+/* 设置项垂直堆叠布局 */
+body.is-phone .weave-settings .setting-item,
+body.is-phone .weave-settings .row {
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
+}
+
+ /* 📱 手机端：Toggle 类型设置项保持横排对齐（避免标题/开关上下错位） */
+ body.is-phone .weave-settings .setting-item.mod-toggle {
+   flex-direction: row;
+   align-items: center;
+ }
+
+ body.is-phone .weave-settings .setting-item.mod-toggle.weave-setting-item--with-description {
+   align-items: flex-start;
+ }
+
+ body.is-phone .weave-settings .setting-item.mod-toggle .setting-item-info {
+   width: auto;
+   flex: 1;
+   min-width: 0;
+ }
+
+ body.is-phone .weave-settings .setting-item.mod-toggle .setting-item-control {
+   width: auto;
+   max-width: none;
+   align-self: center;
+   margin-left: auto;
+ }
+
+ body.is-phone .weave-settings .setting-item.mod-toggle.weave-setting-item--with-description .setting-item-control {
+   align-self: flex-start;
+   padding-top: 2px;
+ }
+
+ /* 📱 手机端：自定义 setting-item + toggle-switch 保持横排对齐 */
+ body.is-phone .weave-settings .setting-item.weave-setting-item--toggle {
+   flex-direction: row;
+   align-items: center;
+ }
+
+ body.is-phone .weave-settings .setting-item.weave-setting-item--toggle.weave-setting-item--with-description {
+   align-items: flex-start;
+ }
+
+ body.is-phone .weave-settings .setting-item.weave-setting-item--toggle .setting-info {
+   width: auto;
+   flex: 1;
+   min-width: 0;
+ }
+
+ body.is-phone .weave-settings .setting-item.weave-setting-item--toggle .setting-control {
+   width: auto;
+   max-width: none;
+   align-self: center;
+   margin-left: auto;
+ }
+
+ body.is-phone .weave-settings .setting-item.weave-setting-item--toggle.weave-setting-item--with-description .setting-control {
+   align-self: flex-start;
+   padding-top: 2px;
+ }
+
+ /* 📱 手机端：自定义 row + switch 保持横排对齐 */
+ body.is-phone .weave-settings .row.weave-setting-row--toggle,
+ body.is-phone .weave-settings .row.weave-setting-row--checkbox {
+   flex-direction: row;
+   align-items: center;
+   justify-content: space-between;
+ }
+
+ body.is-phone .weave-settings .row.weave-setting-row--toggle.weave-setting-row--with-description,
+ body.is-phone .weave-settings .row.weave-setting-row--checkbox.weave-setting-row--with-description {
+   align-items: flex-start;
+ }
+
+ /* 📱 手机端：无描述的下拉/选择类设置项保持横排（控件在标题右侧） */
+ body.is-phone .weave-settings .row.weave-setting-row--dropdown,
+ body.is-phone .weave-settings .row.weave-setting-row--select {
+   flex-direction: row;
+   align-items: center;
+   justify-content: space-between;
+ }
+
+ /*
+  * 有描述的下拉行：改为上下布局。
+  * 横排时左侧 label-with-desc 会被 width:100% + 较宽下拉挤成极窄列，中文会逐字竖排。
+  */
+ body.is-phone .weave-settings .row.weave-setting-row--dropdown.weave-setting-row--with-description,
+ body.is-phone .weave-settings .row.weave-setting-row--select.weave-setting-row--with-description {
+   flex-direction: column;
+   align-items: stretch;
+   gap: 8px;
+ }
+
+ body.is-phone .weave-settings .row.weave-setting-row--dropdown > label:first-child,
+ body.is-phone .weave-settings .row.weave-setting-row--select > label:first-child,
+ body.is-phone .weave-settings .row.weave-setting-row--dropdown > .label-with-desc,
+ body.is-phone .weave-settings .row.weave-setting-row--select > .label-with-desc,
+ body.is-phone .weave-settings .row.weave-setting-row--toggle > .label-with-desc,
+ body.is-phone .weave-settings .row.weave-setting-row--checkbox > .label-with-desc {
+   width: auto;
+   max-width: none;
+   flex: 1 1 auto;
+   min-width: 0;
+ }
+
+ body.is-phone .weave-settings .row.weave-setting-row--dropdown.weave-setting-row--with-description > .label-with-desc,
+ body.is-phone .weave-settings .row.weave-setting-row--select.weave-setting-row--with-description > .label-with-desc {
+   width: 100%;
+   max-width: 100%;
+   flex: none;
+ }
+
+ body.is-phone .weave-settings .row.weave-setting-row--dropdown .weave-dropdown-trigger,
+ body.is-phone .weave-settings .row.weave-setting-row--select select {
+   width: auto;
+   max-width: none;
+   align-self: center;
+   margin-left: auto;
+ }
+
+ body.is-phone .weave-settings .row.weave-setting-row--dropdown.weave-setting-row--with-description .settings-dropdown-compact,
+ body.is-phone .weave-settings .row.weave-setting-row--select.weave-setting-row--with-description .settings-dropdown-compact {
+   width: 100%;
+   max-width: 100%;
+   min-width: 0;
+   flex: none;
+   margin-left: 0;
+ }
+
+ body.is-phone .weave-settings .row.weave-setting-row--dropdown.weave-setting-row--with-description .weave-dropdown-trigger,
+ body.is-phone .weave-settings .row.weave-setting-row--select.weave-setting-row--with-description select {
+   width: 100%;
+   max-width: 100%;
+   align-self: stretch;
+   margin-left: 0;
+   margin-top: 0;
+ }
+
+ body.is-phone .weave-settings .row.weave-setting-row--toggle > label:first-child,
+ body.is-phone .weave-settings .row.weave-setting-row--checkbox > label:first-child {
+   width: auto;
+   flex: 1;
+   min-width: 0;
+ }
+
+ body.is-phone .weave-settings .row.weave-setting-row--toggle .modern-switch {
+   align-self: center;
+ }
+
+ body.is-phone .weave-settings .row.weave-setting-row--toggle.weave-setting-row--with-description .modern-switch {
+   align-self: flex-start;
+   margin-top: 2px;
+ }
+
+body.is-phone .weave-settings .setting-item-info,
+body.is-phone .weave-settings .label-with-desc {
+  width: 100%;
+  max-width: 100%;
+}
+
+body.is-phone .weave-settings .setting-item-control,
+body.is-phone .weave-settings .row select,
+body.is-phone .weave-settings .row input[type="text"],
+body.is-phone .weave-settings .row input[type="number"] {
+  width: 100%;
+  max-width: 100%;
+}
+
+ /* 📱 手机端：特定文本输入保持横排（默认牌组） */
+ body.is-phone .weave-settings .row.weave-inline-input {
+   flex-direction: row;
+   align-items: center;
+   justify-content: space-between;
+ }
+
+ body.is-phone .weave-settings .row.weave-inline-input > label:first-child {
+   width: auto;
+   flex: 0 0 auto;
+ }
+
+ body.is-phone .weave-settings .row.weave-inline-input input[type="text"],
+ body.is-phone .weave-settings .row.weave-inline-input .modern-input {
+   width: auto;
+   max-width: none;
+   flex: 1;
+   min-width: 0;
+   margin-left: 12px;
+ }
+
+body.is-phone .weave-settings .modern-switch {
+  width: 44px;
+}
+
+/* 📱 手机端：滑动条数值靠右对齐 */
+body.is-phone .weave-settings .slider-container {
+  width: 100%;
+  max-width: none;
+  justify-content: flex-end;
+}
+
+body.is-phone .weave-settings .slider-container .slider-value {
+  min-width: 50px;
+  text-align: right;
+  flex-shrink: 0;
+}
+
+body.is-phone .weave-settings .group-title {
+  font-size: 0.9375rem;
+}
+
+/* 平板设置界面横排 */
+body.is-tablet .weave-settings .setting-item {
+  flex-direction: row;
+  align-items: center;
+}
+
+body.is-tablet .weave-settings .setting-item-info {
+  width: 50%;
+}
+
+body.is-tablet .weave-settings .setting-item-control {
+  width: 50%;
+}
+
+/* ==================== 全局表单控件规则 ==================== */
+
+body.is-phone .weave-app select[multiple] {
+  min-height: 120px;
+  font-size: 14px;
+}
+
+body.is-phone .weave-app select[multiple] option {
+  padding: 10px 12px;
+  min-height: 40px;
+}
+
+body.is-phone .weave-app .checkbox-group {
+  flex-direction: column;
+  gap: 8px;
+}
+
+body.is-phone .weave-app .checkbox-group label {
+  min-height: 44px;
+  display: flex;
+  align-items: center;
+  padding: 8px 12px;
+}
+
+/* ==================== 全局模态窗规则 ==================== */
+
+body.is-mobile .weave-app .modal,
+body.is-mobile .weave-app .weave-modal {
+  width: 95vw;
+  max-width: 95vw;
+  max-height: 90vh;
+}
+
+body.is-phone .weave-app .modal,
+body.is-phone .weave-app .weave-modal {
+  width: 100vw;
+  max-width: 100vw;
+  border-radius: 12px 12px 0 0;
+  bottom: 0;
+  top: auto;
+  transform: none;
+}
+
+body.is-mobile .weave-app .modal-content,
+body.is-mobile .weave-app .weave-modal-content {
+  max-height: calc(90vh - 60px);
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+body.is-mobile .weave-app .modal-footer,
+body.is-mobile .weave-app .weave-modal-footer {
+  position: sticky;
+  bottom: 0;
+  background: var(--background-primary);
+  padding: 12px;
+  border-top: 1px solid var(--background-modifier-border);
+}
+
+/* ==================== iOS 安全区域支持 ==================== */
+
+@supports (padding: env(safe-area-inset-bottom)) {
+  body.is-mobile .weave-app {
+    --weave-safe-area-top: env(safe-area-inset-top, 0px);
+    --weave-safe-area-bottom: env(safe-area-inset-bottom, 0px);
+    --weave-safe-area-left: env(safe-area-inset-left, 0px);
+    --weave-safe-area-right: env(safe-area-inset-right, 0px);
+  }
+
+  body.is-mobile .weave-app .weave-fixed-bottom,
+  body.is-mobile .weave-app .fixed-bottom {
+    padding-bottom: calc(var(--weave-space-md, 1rem) + var(--weave-safe-area-bottom));
+  }
+
+  body.is-mobile .weave-app .weave-fixed-top,
+  body.is-mobile .weave-app .fixed-top {
+    padding-top: calc(var(--weave-space-md, 1rem) + var(--weave-safe-area-top));
+  }
+
+  body.is-mobile .weave-app .weave-modal-content.fullscreen {
+    padding-top: var(--weave-safe-area-top);
+    padding-bottom: var(--weave-safe-area-bottom);
+    padding-left: var(--weave-safe-area-left);
+    padding-right: var(--weave-safe-area-right);
+  }
+}
+
+/* ==================== 全局触控优化 ==================== */
+
+body.is-mobile .weave-app .weave-button + .weave-button,
+body.is-mobile .weave-app button + button:not(.category-dot):not(.view-dot):not(.view-type-dot):not(.sidebar-dot):not(.benefit-dot) {
+  margin-left: 8px;
+}
+
+body.is-mobile .weave-app .weave-button:active,
+body.is-mobile .weave-app button:not(.weave-toolbar-control):not(.weave-toolbar-tab):not(.category-dot):not(.view-dot):not(.view-type-dot):not(.sidebar-dot):not(.benefit-dot):active {
+  transform: scale(0.95);
+  opacity: 0.9;
+}
+
+/* 禁用悬停效果（触控设备不需要）；彩色圆点保留自身 hover/selected 缩放 */
+body.is-mobile .weave-app .weave-button:hover,
+body.is-mobile .weave-app button:hover:not(.category-dot):not(.view-dot):not(.view-type-dot):not(.sidebar-dot):not(.benefit-dot) {
+  transform: none;
+}
+
+/* ==================== 全局滚动优化 ==================== */
+
+body.is-mobile .weave-app .weave-scrollable,
+body.is-mobile .weave-app .scrollable {
+  -webkit-overflow-scrolling: touch;
+  overscroll-behavior: contain;
+}
+
+/* ==================== 减少动画模式 ==================== */
+
+@media (prefers-reduced-motion: reduce) {
+  body.is-mobile .weave-app *,
+  body.is-mobile .weave-app *::before,
+  body.is-mobile .weave-app *::after {
+    animation-duration: 0.01ms;
+    animation-iteration-count: 1;
+    transition-duration: 0.01ms;
+  }
+}
+
+/* ==================== 全局工具类 ==================== */
+
+body.is-mobile .weave-app .weave-mobile-full-width {
+  width: 100%;
+  max-width: none;
+}
+
+body.is-mobile .weave-app .weave-mobile-stack {
+  flex-direction: column;
+  align-items: stretch;
+}
+
+/* ==================== 平板端触控优化（合并自 tablet-responsive.css） ==================== */
+
+body.is-tablet .weave-app .weave-button,
+body.is-tablet .weave-app .weave-card-action,
+body.is-tablet .weave-app .weave-nav-button,
+body.is-tablet .weave-app .compact-control-btn,
+body.is-tablet .weave-app .close-button,
+body.is-tablet .weave-app .header-control button {
+  min-height: var(--weave-touch-target-min);
+  min-width: var(--weave-touch-target-min);
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+  transition: transform var(--weave-mobile-transition-fast, 0.1s) ease,
+              box-shadow var(--weave-mobile-transition-normal, 0.2s) ease;
+}
+
+body.is-tablet .weave-app .weave-button.primary,
+body.is-tablet .weave-app .show-answer-btn,
+body.is-tablet .weave-app .study-btn {
+  min-height: var(--weave-touch-target-primary);
+  min-width: var(--weave-touch-target-primary);
+}
+
+/* 平板端触控反馈 */
+@media (pointer: coarse) {
+  body.is-tablet .weave-app {
+    -webkit-user-select: none;
+    -moz-user-select: none;
+    user-select: none;
+  }
+
+  body.is-tablet .weave-app .weave-input,
+  body.is-tablet .weave-app .weave-textarea,
+  body.is-tablet .weave-app .weave-editor,
+  body.is-tablet .weave-app .ai-chat-workspace,
+  body.is-tablet .weave-app .ai-chat-workspace .ai-chat-thread,
+  body.is-tablet .weave-app .ai-chat-workspace .ai-chat-bubble-text,
+  body.is-tablet .weave-app .ai-chat-workspace textarea.ai-chat-input {
+    -webkit-user-select: text;
+    -moz-user-select: text;
+    user-select: text;
+  }
+
+  body.is-tablet .weave-app .weave-scrollable {
+    -webkit-overflow-scrolling: touch;
+    overscroll-behavior: contain;
+  }
+
+  body.is-tablet .weave-app .weave-button:active,
+  body.is-tablet .weave-app .weave-card:active,
+  body.is-tablet .weave-app .weave-card-action:active {
+    transform: scale(0.98);
+    transition: transform 0.1s ease;
+  }
+}
+
+/* ==================== 调试模式（强制移动端视图） ==================== */
+
+/* 在 body 或 .weave-app 上添加 .weave-force-mobile-view 类可强制显示移动端样式 */
+/* 在控制台执行: document.body.classList.add('weave-force-mobile-view') */
+
+.weave-force-mobile-view .weave-app,
+.weave-app.weave-force-mobile-view {
+  --weave-container-padding: var(--weave-mobile-spacing-container, 8px);
+  --weave-space-md: var(--weave-mobile-spacing-md, 0.625rem);
+  --weave-space-lg: var(--weave-mobile-spacing-lg, 0.875rem);
+  --weave-font-size-base: var(--weave-mobile-font-base, 0.875rem);
+  --weave-font-size-sm: var(--weave-mobile-font-sm, 0.75rem);
+}
+
+
+/* ==================== 移动端学习/考试会话 ==================== */
+/*
+ * 会话真源在 StudyInterface / QuestionBankStudyInterface / RatingSection 等组件内
+ * （:global(body.is-mobile)）。此处只保留 leaf 高度与牌组主界面（.weave-app）辅助规则。
+ * 底栏安全区：活跃会话由 overlay.bottom 单层避让，勿在 footer 再叠 safe-area。
+ */
+
+/*
+ * 设置「界面可见性 → 显示悬浮新建按钮」关闭时：隐藏常驻实例，不 unmount。
+ * Svelte 5 在设置页事件回调里反复 mount/unmount 不可靠（effects/onMount 需 flushSync）。
+ */
+.weave-floating-button-container.weave-floating-button-hidden {
+  display: none !important;
+  pointer-events: none !important;
+  visibility: hidden !important;
+}
+
+/*
+ * 学习/考试会话期间隐藏全局「新建卡片」悬浮钮。
+ * 该钮 z-index 为 --weave-z-top(10000)，高于考试浮层(--weave-z-modal≈1050)，
+ * 不隐藏会盖住题干/选项并抢走触控。
+ *
+ * 主路径：body.weave-study-active（JS 引用计数）。
+ * 兜底：当前活跃 leaf 已是学习/考试标签页时也隐藏——防止 remount 间隙或
+ * isWeaveMobileDevice 漏判导致标记未挂上时整页点不动。
+ */
+body.weave-study-active .weave-floating-button-container,
+body.weave-study-active .floating-create-card-button,
+body.is-mobile:has(.workspace-leaf.mod-active > .workspace-leaf-content[data-type="weave-study-view"])
+  .weave-floating-button-container,
+body.is-mobile:has(.workspace-leaf.mod-active > .workspace-leaf-content[data-type="weave-study-view"])
+  .floating-create-card-button,
+body.is-mobile:has(.workspace-leaf.mod-active > .workspace-leaf-content[data-type="weave-question-bank-view"])
+  .weave-floating-button-container,
+body.is-mobile:has(.workspace-leaf.mod-active > .workspace-leaf-content[data-type="weave-question-bank-view"])
+  .floating-create-card-button,
+body.is-phone:has(.workspace-leaf.mod-active > .workspace-leaf-content[data-type="weave-study-view"])
+  .weave-floating-button-container,
+body.is-phone:has(.workspace-leaf.mod-active > .workspace-leaf-content[data-type="weave-study-view"])
+  .floating-create-card-button,
+body.is-phone:has(.workspace-leaf.mod-active > .workspace-leaf-content[data-type="weave-question-bank-view"])
+  .weave-floating-button-container,
+body.is-phone:has(.workspace-leaf.mod-active > .workspace-leaf-content[data-type="weave-question-bank-view"])
+  .floating-create-card-button {
+  display: none !important;
+  pointer-events: none !important;
+  visibility: hidden !important;
+}
+
+body.is-mobile.weave-study-active .workspace-leaf-content[data-type="weave-study-view"],
+body.is-mobile.weave-study-active .workspace-leaf-content[data-type="weave-question-bank-view"],
+body.is-mobile.weave-study-active .workspace-leaf-content[data-type="weave-card-staging-view"] {
+  height: 100%;
+}
+
+/* 编辑态 overlay / flex 链见 study-view-layout.css（body.weave-edit-active） */
+
+/* 牌组主界面内若仍嵌入旧学习壳：隐藏桌面侧栏（编辑卡片模态在 .weave-app 外） */
+body.is-mobile .weave-app .vertical-toolbar,
+body.is-mobile .weave-app .sidebar-content {
+  display: none;
+}
+
+body.is-mobile .weave-app .mobile-menu-btn {
+  display: flex;
+}
+
+.weave-app .mobile-menu-btn {
+  display: none;
+}
+
+body.is-mobile .weave-app .study-header .close-btn {
+  display: none;
+}
+
+body.is-mobile .weave-app .study-header .back-btn {
+  display: flex;
+}
+
+.weave-app .study-header .back-btn {
+  display: none;
+}
+
+/* 非学习会话的 .weave-app 底栏（牌组页等）；活跃会话不走这里 */
+body.is-mobile:not(.weave-study-active) .weave-app .study-footer,
+body.is-mobile:not(.weave-study-active) .weave-app .rating-footer {
+  padding-bottom: calc(
+    var(--weave-workspace-bottom-offset, var(--weave-modal-bottom, env(safe-area-inset-bottom, 0px)))
+    + 4px
+  );
+}
+
+body.is-mobile .weave-app .stats-cards {
+  animation: none;
+}
+
+body.is-mobile .weave-app .stat-card::before {
+  display: none;
+}
+
+
+/* ==================== 移动端界面重构样式 ==================== */
+/* Part A: 牌组学习界面 + Part B: 卡片管理界面 */
+
+/* ==================== 顶部导航栏通用样式 ==================== */
+
+body.is-mobile .weave-app .mobile-top-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: var(--weave-mobile-header-padding, 6px 10px);
+  background: var(--background-secondary);
+  border-bottom: 1px solid var(--background-modifier-border);
+  flex-shrink: 0;
+}
+
+body.is-mobile .weave-app .mobile-menu-trigger {
+  width: var(--weave-mobile-menu-btn-size, 32px);
+  height: var(--weave-mobile-menu-btn-size, 32px);
+  border-radius: 6px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  /* 📱 Obsidian clickable-icon 风格：完全透明，无边框无阴影 */
+  background: transparent;
+  border: none;
+  box-shadow: none;
+  outline: none;
+  color: var(--weave-mobile-primary-color, #a78bfa);
+  font-size: 18px;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+body.is-mobile .weave-app .mobile-menu-trigger:active {
+  background: var(--background-modifier-hover);
+}
+
+body.is-mobile .weave-app .mobile-menu-trigger.active {
+  background: var(--weave-mobile-primary-color, #7c3aed);
+  color: white;
+}
+
+/* ==================== 彩色圆点样式 ==================== */
+/* 🔧 移除移动端覆盖样式 - 让 CategoryFilter 组件的内部样式在所有设备上生效 */
+/* CategoryFilter 组件已经定义了正确的 16px 圆点样式，无需移动端特殊处理 */
+
+/* ==================== 搜索按钮样式 ==================== */
+
+
+body.is-mobile .weave-app .mobile-search-btn {
+  width: var(--weave-mobile-menu-btn-size, 32px);
+  height: var(--weave-mobile-menu-btn-size, 32px);
+  border-radius: 6px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  /* 📱 Obsidian clickable-icon 风格：完全透明，无边框无阴影 */
+  background: transparent;
+  border: none;
+  box-shadow: none;
+  outline: none;
+  color: var(--text-muted);
+  font-size: 16px;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+body.is-mobile .weave-app .mobile-search-btn:active {
+  background: var(--background-modifier-hover);
+}
+
+/* 右侧占位符（牌组学习界面无搜索按钮时使用） */
+body.is-mobile .weave-app .mobile-header-spacer {
+  width: var(--weave-mobile-menu-btn-size, 32px);
+  flex-shrink: 0;
+}
+
+/* ==================== 牌组卡片紧凑布局 ==================== */
+
+body.is-mobile .weave-app .mobile-deck-area {
+  flex: 1;
+  padding: 2px; /* 🔧 进一步减少到2px，让卡片更贴近边框 */
+  overflow-y: auto;
+  padding-bottom: var(--weave-mobile-content-bottom-padding, 60px);
+  -webkit-overflow-scrolling: touch;
+}
+
+body.is-mobile .weave-app .mobile-deck-card {
+  background: linear-gradient(135deg, #1e3a5f 0%, #1a2744 100%);
+  border-radius: var(--weave-mobile-deck-card-radius, 12px);
+  padding: var(--weave-mobile-deck-card-padding, 12px);
+  margin-bottom: 4px; /* 🔧 减少卡片间距 */
+  position: relative;
+}
+
+body.is-mobile .weave-app .mobile-deck-card.green {
+  background: linear-gradient(135deg, #1a4d3e 0%, #1a2e28 100%);
+}
+
+body.is-mobile .weave-app .mobile-deck-card.purple {
+  background: linear-gradient(135deg, #3d1a5f 0%, #2a1a44 100%);
+}
+
+body.is-mobile .weave-app .mobile-deck-card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 10px;
+}
+
+body.is-mobile .weave-app .mobile-deck-card-title {
+  font-size: 14px;
+  font-weight: 600;
+  color: white;
+  flex: 1;
+  padding-right: 8px;
+  line-height: 1.3;
+}
+
+body.is-mobile .weave-app .mobile-deck-card-menu {
+  width: var(--weave-mobile-deck-menu-size, 24px);
+  height: var(--weave-mobile-deck-menu-size, 24px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: rgba(255, 255, 255, 0.5);
+  cursor: pointer;
+  font-size: 14px;
+  border-radius: 4px;
+  flex-shrink: 0;
+  background: transparent;
+  border: none;
+}
+
+body.is-mobile .weave-app .mobile-deck-card-menu:active {
+  background: rgba(255, 255, 255, 0.1);
+}
+
+/* 牌组卡片滑入动画 */
+@keyframes weave-slide-in {
+  from {
+    opacity: 0;
+    transform: translateX(-20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+body.is-mobile .weave-app .mobile-deck-card.animate-in {
+  animation: weave-slide-in var(--weave-mobile-slide-duration, 200ms) var(--weave-mobile-slide-easing, ease-out);
+}
+
+/* ==================== 浮动操作按钮 ==================== */
+
+body.is-mobile .weave-app .mobile-fab {
+  position: fixed;
+  right: var(--weave-mobile-fab-right, 12px);
+  bottom: var(--weave-mobile-fab-bottom, 56px);
+  width: var(--weave-mobile-fab-size, 48px);
+  height: var(--weave-mobile-fab-size, 48px);
+  border-radius: 50%;
+  background: var(--weave-mobile-primary-color, #7c3aed);
+  color: white;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 22px;
+  box-shadow: 0 4px 16px rgba(124, 58, 237, 0.4);
+  cursor: pointer;
+  z-index: 50;
+  border: none;
+}
+
+body.is-mobile .weave-app .mobile-fab:active {
+  transform: scale(0.95);
+}
+
+/* ==================== 卡片管理视图样式 ==================== */
+
+/* 网格视图 */
+body.is-mobile .weave-app .mobile-grid-view {
+  display: grid;
+  grid-template-columns: repeat(var(--weave-mobile-grid-columns, 2), 1fr);
+  gap: var(--weave-mobile-grid-gap, 8px);
+}
+
+body.is-mobile .weave-app .mobile-grid-card {
+  background: var(--background-secondary);
+  border-radius: var(--weave-mobile-grid-card-radius, 10px);
+  padding: var(--weave-mobile-grid-card-padding, 12px);
+  min-height: 100px;
+}
+
+body.is-mobile .weave-app .mobile-grid-card-title {
+  font-size: 12px;
+  color: var(--text-normal);
+  line-height: 1.4;
+  display: -webkit-box;
+  -webkit-line-clamp: var(--weave-mobile-grid-title-lines, 3);
+  line-clamp: var(--weave-mobile-grid-title-lines, 3);
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+body.is-mobile .weave-app .mobile-grid-card-meta {
+  margin-top: 8px;
+  font-size: 10px;
+  color: var(--text-muted);
+}
+
+/* 看板视图 */
+body.is-mobile .weave-app .mobile-kanban-wrapper {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+
+body.is-mobile .weave-app .mobile-kanban-view {
+  display: flex;
+  gap: var(--weave-mobile-kanban-gap, 8px);
+  overflow-x: auto;
+  flex: 1;
+  padding-bottom: 0;
+  -webkit-overflow-scrolling: touch;
+}
+
+body.is-mobile .weave-app .mobile-kanban-column {
+  min-width: var(--weave-mobile-kanban-column-min-width, 140px);
+  background: var(--background-secondary);
+  border-radius: 10px;
+  padding: 10px;
+  flex-shrink: 0;
+}
+
+body.is-mobile .weave-app .mobile-kanban-header {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--text-muted);
+  margin-bottom: 10px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+body.is-mobile .weave-app .mobile-kanban-count {
+  background: var(--background-primary);
+  padding: 2px 6px;
+  border-radius: 4px;
+  font-size: 10px;
+}
+
+body.is-mobile .weave-app .mobile-kanban-card {
+  background: var(--background-primary);
+  border-radius: 6px;
+  padding: 10px;
+  margin-bottom: 6px;
+  font-size: 11px;
+  color: var(--text-normal);
+  line-height: 1.4;
+}
+
+/* 看板底部滚动条 */
+
+/* ==================== 内容区域底部间距 ==================== */
+
+body.is-mobile .weave-app .mobile-content-area {
+  flex: 1;
+  padding: var(--weave-mobile-deck-card-margin, 4px); /* 🔧 减少默认间距从8px到4px */
+  overflow-y: auto;
+  padding-bottom: var(--weave-mobile-content-bottom-padding, 60px);
+  -webkit-overflow-scrolling: touch;
+}
+
+/* ==================== 移动端牌组学习界面内容区间距优化 ==================== */
+
+/* 牌组学习页：水平留白见 deck-grid-compact.css（.deck-study-page padding-inline） */
+body.is-mobile .weave-app .deck-study-content {
+  padding: 0;
+}
+
+/* 看板视图移动端间距优化 */
+body.is-mobile .weave-app .weave-kanban-view {
+  padding: 4px 2px;
+}
+
+/* ==================== Part B 任务 11: 网格卡片视图移动端优化 ==================== */
+
+/* 移动端网格视图容器 */
+body.is-mobile .weave-app .grid-view {
+  padding: var(--weave-mobile-grid-gap, 8px);
+  padding-bottom: var(--weave-mobile-content-bottom-padding, 60px);
+}
+
+/* 移动端网格容器 - 列宽自适应（见 card-grid-compact.css）；此处仅保留间距 */
+body.is-mobile .weave-app .grid-container.fixed-layout,
+body.is-tablet .weave-app .grid-container.fixed-layout,
+body.is-phone .weave-app .grid-container.fixed-layout {
+  gap: var(--weave-mobile-grid-gap, 8px);
+}
+
+body.is-mobile .weave-app .masonry-columns {
+  --column-count: 1;
+  flex-direction: column;
+}
+
+body.is-mobile .weave-app .masonry-column {
+  width: 100%;
+  min-width: 0;
+}
+
+body.is-mobile .weave-app .grid-card-shell,
+body.is-mobile .weave-app .lazy-grid-card {
+  min-width: 0;
+  max-width: 100%;
+}
+
+/* 移动端网格卡片 */
+body.is-mobile .weave-app .grid-card,
+body.is-mobile .weave-app .lazy-grid-card {
+  border-radius: var(--weave-mobile-grid-card-radius, 10px);
+  padding: var(--weave-mobile-grid-card-padding, 12px);
+  min-height: auto;
+}
+
+/* 移动端网格卡片触控反馈 */
+body.is-mobile .weave-app .grid-card:active,
+body.is-mobile .weave-app .lazy-grid-card:active {
+  transform: scale(0.98);
+  transition: transform 0.1s ease;
+}
+
+/* 📱 移动端网格卡片操作按钮 - 单击显示/隐藏 */
+/* 默认隐藏，通过 .mobile-visible 类控制显示 */
+body.is-mobile .weave-app .grid-card .card-actions,
+body.is-mobile .weave-app .lazy-grid-card .card-actions {
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.2s ease;
+}
+
+/* 📱 移动端：单击卡片后显示功能键 */
+/* ✅ 保留 !important：需要强制覆盖默认的隐藏状态 */
+/* 这是移动端交互的关键功能，必须确保显示 */
+body.is-mobile .weave-app .grid-card .card-actions.mobile-visible,
+body.is-mobile .weave-app .lazy-grid-card .card-actions.mobile-visible {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+/* 移动端网格卡片固定高度布局调整 */
+body.is-mobile .weave-app .grid-container.fixed-layout {
+  grid-auto-rows: auto;
+  min-height: 120px;
+}
+
+/* ==================== Part B 任务 12: 看板视图移动端优化 ==================== */
+
+/* 移动端看板视图容器 */
+body.is-mobile .weave-app .weave-kanban-view {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  padding: var(--weave-mobile-grid-gap, 8px);
+  padding-bottom: 0;
+}
+
+/* 移动端看板列容器 - 横向滚动 */
+body.is-mobile .weave-app .weave-kanban-board {
+  display: flex;
+  gap: var(--weave-mobile-kanban-gap, 8px);
+  overflow-x: auto;
+  overflow-y: hidden;
+  flex: 1;
+  padding-bottom: 8px;
+  -webkit-overflow-scrolling: touch;
+  scroll-snap-type: x mandatory;
+}
+
+/* 移动端看板列 */
+body.is-mobile .weave-app .weave-kanban-column {
+  min-width: var(--weave-mobile-kanban-column-min-width, 140px);
+  max-width: 200px;
+  background: var(--background-secondary);
+  border-radius: 10px;
+  padding: 10px;
+  flex-shrink: 0;
+  display: flex;
+  flex-direction: column;
+  scroll-snap-align: start;
+}
+
+/* 移动端看板列标题 */
+body.is-mobile .weave-app .weave-column-header {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--text-muted);
+  margin-bottom: 10px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-shrink: 0;
+}
+
+/* 移动端看板列卡片数量 */
+body.is-mobile .weave-app .weave-column-count {
+  background: var(--background-primary);
+  padding: 2px 6px;
+  border-radius: 4px;
+  font-size: 10px;
+  font-weight: 500;
+}
+
+/* 移动端看板列内容区域 */
+body.is-mobile .weave-app .weave-column-content {
+  flex: 1;
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+/* 移动端看板卡片包装 */
+body.is-mobile .weave-app .weave-kanban-card-wrapper {
+  margin-bottom: 6px;
+}
+
+body.is-mobile .weave-app .weave-kanban-card-wrapper:last-child {
+  margin-bottom: 0;
+}
+
+body.is-mobile .weave-app .weave-kanban-card-wrapper:active {
+  transform: scale(0.98);
+  transition: transform 0.1s ease;
+}
+
+/* 移动端看板底部滚动条 */
+body.is-mobile .weave-app .mobile-kanban-scrollbar {
+  height: var(--weave-mobile-kanban-scrollbar-height, 32px);
+  background: var(--background-secondary);
+  border-radius: 8px;
+  margin: 8px 0;
+  margin-bottom: calc(8px + var(--weave-mobile-content-bottom-padding, 60px));
+  display: flex;
+  align-items: center;
+  padding: 0 8px;
+  flex-shrink: 0;
+}
+
+body.is-mobile .weave-app .mobile-scrollbar-track {
+  flex: 1;
+  height: 4px;
+  background: var(--background-primary);
+  border-radius: 2px;
+  position: relative;
+  margin: 0 8px;
+}
+
+body.is-mobile .weave-app .mobile-scrollbar-thumb {
+  position: absolute;
+  left: 0;
+  top: 0;
+  height: 100%;
+  min-width: 20px;
+  background: var(--weave-mobile-primary-color, #7c3aed);
+  border-radius: 2px;
+  transition: left 0.1s ease, width 0.1s ease;
+}
+
+body.is-mobile .weave-app .mobile-scrollbar-arrow {
+  width: 24px;
+  height: 24px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--text-muted);
+  font-size: 12px;
+  cursor: pointer;
+  background: transparent;
+  border: none;
+  border-radius: 4px;
+  flex-shrink: 0;
+}
+
+body.is-mobile .weave-app .mobile-scrollbar-arrow:active {
+  background: var(--background-modifier-hover);
+  color: var(--weave-mobile-primary-color, #a78bfa);
+}
+
+/* 移动端隐藏看板列管理菜单按钮 */
+body.is-mobile .weave-app .kanban-column-menu,
+body.is-mobile .weave-app .kanban-settings-btn {
+  display: none;
+}
+
+/* 移动端看板视图隐藏拖拽手柄 */
+body.is-mobile .weave-app .kanban-drag-handle {
+  display: none;
+}
+
+/* ==================== 桌面端隐藏移动端专属元素 ==================== */
+
+.weave-app :is(.mobile-top-header, .mobile-fab, .mobile-kanban-scrollbar) {
+  display: none;
+}
+
+body.is-mobile .weave-app :is(.mobile-top-header, .mobile-fab, .mobile-kanban-scrollbar) {
+  display: flex;
+}
+
+body.is-phone .weave-app,
+body.is-mobile .weave-app {
+  --weave-editor-padding-x: 12px;
+  --weave-editor-padding-y: 12px;
+}
+
+/* ==================== 设置界面移动端布局修复 ==================== */
+
+/* Fix 1: 下拉框容器在手机端自适应宽度并靠右对齐 */
+body.is-phone .weave-settings .progressive-cloze-history-dropdown,
+body.is-phone .weave-settings .settings-dropdown-compact {
+  flex: 0 1 auto;
+  width: auto;
+  max-width: none;
+  min-width: 120px;
+  margin-left: auto;
+}
+
+/* Fix 2: 数字输入框与标题保持同行显示 */
+body.is-phone .weave-settings .row.weave-setting-row--number-inline {
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+}
+
+body.is-phone .weave-settings .row.weave-setting-row--number-inline > label:first-child {
+  width: auto;
+  flex: 1;
+  min-width: 0;
+}
+
+body.is-phone .weave-settings .row.weave-setting-row--number-inline .number-input-compact {
+  width: 80px;
+  max-width: 80px;
+  flex: 0 0 80px;
+  margin-left: auto;
+}
+
+/* Fix 3: 模态窗底部按钮保持同行 */
+body.is-phone .weave-settings .editor-footer,
+body.is-phone .weave-settings .modal-actions,
+body.is-phone .preset-editor-overlay .editor-footer {
+  flex-direction: row;
+  flex-wrap: nowrap;
+}
+
+body.is-phone .weave-settings .editor-footer .btn-cancel,
+body.is-phone .weave-settings .editor-footer .btn-save,
+body.is-phone .preset-editor-overlay .editor-footer .btn-cancel,
+body.is-phone .preset-editor-overlay .editor-footer .btn-save {
+  flex: 1;
+  min-width: 0;
+}
+
+/* ==================== AI助手页面移动端优化 ==================== */
+
+/* 移动端AI助手页面：确保圆点可见且易于点击 */
+body.is-mobile .sidebar-nav-header.ai-assistant-layout .sidebar-header-center {
+  flex-shrink: 0;
+  min-width: fit-content;
+}
+
+body.is-mobile .sidebar-nav-header.ai-assistant-layout .sidebar-dots-container {
+  gap: 16px;
+}
+
+/* 移动端AI助手页面：增大圆点尺寸以便触控 */
+body.is-mobile .sidebar-nav-header.ai-assistant-layout .sidebar-dot {
+  --weave-sidebar-dot-size: 18px;
+}
+
+/* 手机端AI助手页面：进一步优化布局 */
+body.is-phone .sidebar-nav-header.ai-assistant-layout {
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, auto);
+  gap: 6px;
+}
+
+body.is-phone .sidebar-nav-header.ai-assistant-layout .sidebar-header-left {
+  overflow: hidden;
+}
+
+body.is-phone .sidebar-nav-header.ai-assistant-layout .sidebar-dots-container {
+  gap: 18px;
+}
+
+body.is-phone .sidebar-nav-header.ai-assistant-layout .sidebar-dot {
+  --weave-sidebar-dot-size: 20px;
+}

@@ -1,0 +1,951 @@
+/* Weave 全局样式入口。 */
+/* 约束：全局类统一使用 .weave- 前缀；设计令牌以 tokens.css 为准，组件样式以 core + modern-components 为准。 */
+/* 勿在普通 .css 写 Svelte :global(...)；改样式后跑 npm run check:css-leakage。 */
+/* 勿恢复已删除的 apkg-modal-neumorphism.css、neumorphism.css、design-tokens.css、utility-classes.css、progressive-cloze.css。 */
+
+/* 样式模块导入 */
+@import './tokens.css';                  /* :root 动画/触控/选择题令牌 + .weave-app 调色板（唯一令牌源） */
+@import './core/index.css';              /* 动画、.weave-btn/.weave-tag 基础、精简工具类 */
+@import './modern-components.css';      /* .weave-card、按钮/标签扩展变体 */
+@import './weave-owned-menu.css';         /* Weave 自有 Menu 层级（禁止污染裸 .menu） */
+@import './detached-editor-portal.css';  /* 高层 Weave 表面存在时抬高原生菜单/建议层，避免半透明点不到 */
+@import './z-index-system.css';          /* --z-index-*（dynamic-injected 等；与 core 内 --weave-z-* 并存） */
+@import './codemirror-theme.css';        /* CodeMirror编辑器主题 */
+@import './accent-bar.css';              /* 统一侧边颜色条（设置页 / 模态窗共用） */
+@import './settings-common.css';         /* 设置界面样式 */
+@import './mobile-responsive.css';       /* 📱 手机端响应式适配（媒体查询 - 仅桌面端窄窗口） */
+@import './obsidian-mobile.css';         /* 📱 Obsidian 设备类样式（优先 - 实际移动设备 + 平板端） */
+
+/* 通用组件样式 */
+@import './vertical-toolbar.css';        /* 侧边栏工具栏统一规范 */
+@import './toolbar-controls.css';        /* 底部/顶栏扁平工具按钮（无边框无凸起） */
+@import './study-side-panel-menu.css';   /* 学习侧栏提醒/优先级浮窗（portal 到 body） */
+@import './card-search-portal.css';     /* 搜索下拉（portal 到 body 的实底面板） */
+
+/* 功能样式 */
+@import './modal-components.css';        /* 模态窗壳尺寸 */
+@import './document-quiz-stats.css';     /* 文档测验题尾统计徽章（阅读/Live Preview） */
+@import './choice-card.css';             /* 选择题卡片 */
+@import './metadata-beautifier.css';     /* 元数据美化 */
+@import './preview-components.css';      /* 预览组件 */
+@import './card-types.css';              /* 预览容器 .weave-card--* 题型修饰（PreviewContainer 使用） */
+@import './weave-mobile-modal-chrome.css'; /* 移动端模态窗/浮层底栏避让 Obsidian 底栏 */
+
+/*
+ * 悬浮新建按钮设置开关显隐（挂在 body 上，故放在 .weave-app 外）。
+ * 与 main.ts 内联样式双保险；obsidian-mobile.css 中同名规则若未进包也不影响。
+ */
+.weave-floating-button-container.weave-floating-button-hidden {
+	display: none !important;
+	pointer-events: none !important;
+	visibility: hidden !important;
+}
+
+/* 在插件容器内映射 Weave 别名；不要劫持 Obsidian 宿主文本/边框变量。 */
+.weave-app {
+  /* 字体设置 */
+  font-family: var(--font-interface);
+  font-size: var(--font-ui-medium, 14px);
+
+  /* 插件专用阴影变量 */
+  --weave-shadow-glow: 0 4px 12px color-mix(in srgb, var(--interactive-accent) 30%, transparent);
+
+  /* 字体变量映射 */
+  --weave-font-interface: var(--font-interface);
+  --weave-font-text: var(--font-text);
+  --weave-font-monospace: var(--font-monospace);
+  --weave-font-size-ui: var(--font-ui-medium, 14px);
+  --weave-font-size-text: var(--font-text-size, 16px);
+
+  /* 网格卡片预览正文：基于 Obsidian 正文字号按比例缩放（非固定 px） */
+  --weave-grid-card-content-font-size: calc(var(--weave-font-size-text) * 0.9);
+  --weave-grid-card-content-line-height: var(--line-height-normal, 1.5);
+
+  /* 主编辑区占满父容器 */
+  min-height: 0;
+  height: 100%;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+
+  /* 编辑器光标/选区跟随主题 */
+  --editor-cursor: var(--interactive-accent);
+
+  /* 编辑器内容区内边距 */
+  --weave-editor-padding-y: 20px;
+  --weave-editor-padding-x: 24px;
+  --weave-editor-min-height: 80px;
+}
+
+/* 滚动条样式优化（使用 Weave 变量） */
+.weave-app ::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+.weave-app ::-webkit-scrollbar-track {
+  background: var(--weave-scrollbar-track);
+  border-radius: 4px;
+}
+
+.weave-app ::-webkit-scrollbar-thumb {
+  background: var(--weave-scrollbar-thumb);
+  border-radius: 4px;
+  transition: background var(--weave-duration-normal) ease;
+}
+
+.weave-app ::-webkit-scrollbar-thumb:hover {
+  background: var(--weave-text-secondary);
+}
+
+/* 字体工具类 */
+/* ✅ 移除 !important：提高选择器优先级 */
+.weave-app .weave-font-interface {
+  font-family: var(--weave-font-interface);
+  font-size: var(--weave-font-size-ui);
+}
+
+.weave-app .weave-font-text {
+  font-family: var(--weave-font-text);
+  font-size: var(--weave-font-size-text);
+}
+
+/* 卡片管理网格/看板预览正文：Obsidian 正文字体 + 预览载体缩放字号 */
+.weave-app .grid-card .content-area,
+.weave-app .lazy-grid-card .content-area {
+  font-family: var(--weave-font-text);
+  font-size: var(--weave-grid-card-content-font-size);
+  line-height: var(--weave-grid-card-content-line-height);
+  font-weight: var(--font-normal, 400);
+}
+
+/*
+ * 网格卡片表面：只在 .weave-app 提高优先级，防止主题冲掉抬升底。
+ * 边框/阴影以 tokens + 组件为准，此处不重复声明，避免双源漂移。
+ */
+.weave-app .grid-card,
+.weave-app .lazy-grid-card {
+  background: var(--weave-grid-card-surface);
+}
+
+.weave-app .weave-font-monospace {
+  font-family: var(--weave-font-monospace);
+}
+
+/* 移除 Obsidian markdown 渲染中的 blockquote 侧边颜色条 */
+/* ✅ 移除 !important：使用 :where() 降低优先级，让用户样式可以覆盖 */
+.weave-app :where(.markdown-preview-view blockquote),
+.weave-app :where(.markdown-rendered blockquote),
+.weave-app :where(blockquote) {
+  border-left: none;
+  padding-left: 0;
+  margin-left: 0;
+}
+
+/* 确保markdown渲染内容支持文本选择和链接交互 */
+/* ✅ 移除 !important：提高选择器优先级 */
+.weave-app .markdown-preview-view,
+.weave-app .markdown-rendered,
+.weave-app .ai-chat-workspace,
+.weave-app .ai-chat-workspace .ai-chat-bubble-text,
+.weave-app .ai-chat-workspace textarea.ai-chat-input {
+  user-select: text;
+  -webkit-user-select: text;
+  -moz-user-select: text;
+  -ms-user-select: text;
+}
+
+/* 确保链接可以点击和悬停 */
+/* ✅ 移除 !important：已有足够的选择器优先级 */
+.weave-app .markdown-preview-view a,
+.weave-app .markdown-rendered a,
+.weave-app a.internal-link,
+.weave-app a.external-link {
+  pointer-events: auto;
+  cursor: pointer;
+  text-decoration: none;
+  color: var(--text-accent);
+  transition: color 0.2s ease, text-decoration 0.2s ease;
+}
+
+.weave-app .markdown-preview-view a:hover,
+.weave-app .markdown-rendered a:hover,
+.weave-app a.internal-link:hover,
+.weave-app a.external-link:hover {
+  text-decoration: underline;
+  color: var(--text-accent-hover);
+}
+
+/* 全局工具类 */
+.weave-gradient-text {
+  background: var(--weave-gradient-primary);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* .weave-card 见 modern-components.css（已通过上方 @import 接入） */
+
+/* 保留 weave-divider，这是一个常用的工具类 */
+.weave-divider {
+  height: 1px;
+  background: var(--weave-border);
+  margin: var(--weave-space-md) 0;
+}
+
+/* 状态指示器 */
+.weave-status-indicator {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  margin-right: var(--weave-space-xs);
+}
+
+.weave-status-new {
+  background: var(--weave-new-card);
+}
+
+.weave-status-learning {
+  background: var(--weave-learning-card);
+}
+
+.weave-status-review {
+  background: var(--weave-review-card);
+}
+
+.weave-status-relearning {
+  background: var(--weave-relearning-card);
+}
+
+/* 数字徽章 */
+.weave-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 1.5rem;
+  height: 1.5rem;
+  padding: 0 var(--weave-space-xs);
+  font-size: 0.75rem;
+  font-weight: 600;
+  border-radius: 0.75rem;
+  background: var(--background-modifier-border);
+  color: var(--text-muted);
+}
+
+.weave-badge-primary {
+  background: var(--weave-gradient-primary);
+  color: var(--text-on-accent);
+}
+
+.weave-badge-success {
+  background: var(--weave-success);
+  color: var(--text-on-accent);
+}
+
+.weave-badge-warning {
+  background: var(--weave-warning);
+  color: var(--text-on-accent);
+}
+
+.weave-badge-error {
+  background: var(--weave-error);
+  color: var(--text-on-accent);
+}
+
+/* 动画定义 - 统一在 animations.css 中管理 */
+
+/* 学习统计颜色 */
+.weave-stat-new {
+  color: var(--weave-new-card);
+}
+
+.weave-stat-learning {
+  color: var(--weave-learning-card);
+}
+
+.weave-stat-review {
+  color: var(--weave-review-card);
+}
+
+.weave-stat-relearning {
+  color: var(--weave-relearning-card);
+}
+
+/* 响应式工具类 */
+/* ✅ 保留 !important：工具类设计意图是强制覆盖所有 display 值 */
+/* 参考：.augment/rules/core/04-anti-force-methods.md - 响应式隐藏是合理的 !important 使用场景 */
+@media (max-width: 768px) {
+  .weave-hide-mobile {
+    display: none;
+  }
+}
+
+@media (min-width: 769px) {
+  .weave-hide-desktop {
+    display: none;
+  }
+}
+
+/* 主编辑区模式专门样式 */
+.weave-main-editor-mode {
+  /* 确保在主编辑区充分利用空间 */
+  height: 100%;
+  overflow: hidden;
+}
+
+.weave-main-editor-mode .weave-app {
+  /* 移除最小高度限制，使用父容器的高度 */
+  min-height: unset;
+  height: 100%;
+}
+
+.weave-main-editor-mode .weave-app-inner {
+  /* 确保内容区域充满整个容器 */
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+}
+
+.weave-main-editor-mode .weave-main-content {
+  /* 主内容区域占据剩余空间 */
+  flex: 1;
+  overflow: hidden;
+}
+
+/* 主编辑区模式下的网格视图优化 */
+.weave-main-editor-mode .weave-card-grid {
+  /* 在主编辑区可以使用更多列 */
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 24px;
+}
+
+/* 主编辑区模式下的响应式断点调整 */
+.weave-main-editor-mode .responsive-container.responsive-desktop {
+  --columns: 3;
+  --grid-gap: 1.5rem;
+  --content-padding: 2rem;
+}
+
+/* Weave 主视图加载态（居中 + 视觉优化） */
+.weave-main-editor-mode .weave-view-loading {
+  width: 100%;
+  height: 100%;
+  min-height: 220px;
+  display: grid;
+  place-items: center;
+  padding: clamp(16px, 3vw, 36px);
+  box-sizing: border-box;
+}
+
+.weave-view-loading-shell {
+  width: min(540px, 100%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 10px;
+  border-radius: 18px;
+  padding: clamp(22px, 2.8vw, 30px) clamp(20px, 3.5vw, 34px);
+  border: 1px solid color-mix(in srgb, var(--background-modifier-border) 72%, var(--interactive-accent) 28%);
+  background:
+    radial-gradient(
+      120% 130% at 16% 8%,
+      color-mix(in srgb, var(--interactive-accent) 16%, transparent),
+      transparent 58%
+    ),
+    linear-gradient(
+      145deg,
+      color-mix(in srgb, var(--background-primary) 90%, var(--background-secondary) 10%),
+      color-mix(in srgb, var(--background-secondary) 84%, transparent)
+    );
+  box-shadow:
+    0 14px 40px rgba(0, 0, 0, 0.18),
+    inset 0 1px 0 rgba(255, 255, 255, 0.06);
+}
+
+.weave-view-loading-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 5px 11px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--text-muted);
+  border: 1px solid var(--background-modifier-border);
+  background: color-mix(in srgb, var(--background-secondary) 82%, transparent);
+}
+
+.weave-view-loading-badge-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--interactive-accent);
+  box-shadow: 0 0 0 5px color-mix(in srgb, var(--interactive-accent) 24%, transparent);
+}
+
+.weave-view-loading-badge-label {
+  letter-spacing: 0.02em;
+}
+
+.weave-view-loading-bounce {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  height: 48px;
+  padding: 8px 0 2px;
+}
+
+.weave-view-loading-bounce-dot {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: color-mix(
+    in srgb,
+    var(--interactive-accent) calc(100% - var(--weave-bounce-mix, 18%)),
+    var(--color-accent-2, var(--text-accent)) var(--weave-bounce-mix, 18%)
+  );
+  box-shadow: 0 3px 8px color-mix(in srgb, var(--interactive-accent) 28%, transparent);
+  animation: weave-view-loading-bounce 0.6s ease-in-out var(--weave-bounce-delay, 0s) infinite alternate;
+}
+
+.weave-view-loading-bounce-dot:nth-child(1) {
+  --weave-bounce-delay: 0s;
+  --weave-bounce-mix: 18%;
+}
+
+.weave-view-loading-bounce-dot:nth-child(2) {
+  --weave-bounce-delay: 0.2s;
+  --weave-bounce-mix: 30%;
+}
+
+.weave-view-loading-bounce-dot:nth-child(3) {
+  --weave-bounce-delay: 0.3s;
+  --weave-bounce-mix: 42%;
+}
+
+.weave-view-loading-title {
+  margin-top: 2px;
+  font-size: clamp(17px, 1.45vw, 20px);
+  line-height: 1.35;
+  font-weight: 700;
+  color: var(--text-normal);
+}
+
+.weave-view-loading-text {
+  font-size: 14px;
+  line-height: 1.6;
+  color: var(--text-muted);
+  max-width: 42ch;
+}
+
+.weave-view-loading-hint {
+  margin-top: 2px;
+  font-size: 12px;
+  line-height: 1.5;
+  color: var(--text-faint);
+  max-width: 48ch;
+}
+
+@keyframes weave-view-loading-bounce {
+  0% {
+    transform: translateY(0) scale(1);
+  }
+  100% {
+    transform: translateY(-20px) scale(1);
+  }
+}
+
+@media (max-width: 768px) {
+  .weave-view-loading-shell {
+    border-radius: 14px;
+    gap: 9px;
+  }
+
+  .weave-view-loading-title {
+    font-size: 16px;
+  }
+
+  .weave-view-loading-text {
+    font-size: 13px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .weave-view-loading-bounce-dot {
+    animation: none;
+    opacity: 0.85;
+  }
+}
+
+/* 打印样式 */
+/* ✅ 保留 !important：工具类设计意图是强制隐藏打印内容 */
+/* 参考：.augment/rules/core/04-anti-force-methods.md - 工具类覆盖是合理的 !important 使用场景 */
+@media print {
+  .weave-no-print {
+    display: none;
+  }
+}
+
+/* 拖拽反馈样式 */
+.weave-drag-feedback {
+  position: fixed;
+  top: 20px;
+  right: 20px;
+  z-index: var(--weave-z-top);
+  background: var(--background-primary);
+  border: 1px solid var(--background-modifier-border);
+  border-radius: var(--radius-m);
+  padding: 12px;
+  box-shadow: var(--shadow-s);
+  max-width: 300px;
+  opacity: 0;
+  transform: translateY(-10px);
+  transition: all 0.2s ease;
+  pointer-events: none;
+}
+
+.weave-drag-feedback.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.weave-drag-feedback.valid-target {
+  border-color: var(--text-accent);
+  background: var(--text-accent-hover);
+}
+
+.weave-drag-feedback-content {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.weave-drag-feedback-icon {
+  font-size: 1.2rem;
+  flex-shrink: 0;
+}
+
+.weave-drag-feedback-text {
+  flex: 1;
+  min-width: 0;
+}
+
+.weave-drag-feedback-title {
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: var(--text-normal);
+  margin-bottom: 2px;
+}
+
+.weave-drag-feedback-preview {
+  font-size: 0.75rem;
+  color: var(--text-muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* 拖拽覆盖层样式 */
+.weave-drag-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(var(--color-accent-rgb), 0.1);
+  border: 2px dashed var(--color-accent);
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: var(--weave-z-overlay);
+  /* ⚠️ 移除 backdrop-filter - 会导致渲染问题 */
+  /* backdrop-filter: blur(2px); */
+  animation: dragPulse 1.5s ease-in-out infinite;
+}
+
+.weave-drag-message {
+  text-align: center;
+  padding: 2rem;
+  background: var(--background-primary);
+  border-radius: 8px;
+  box-shadow: var(--shadow-s);
+  border: 1px solid var(--border-color);
+}
+
+.weave-drag-message h3 {
+  margin: 0 0 0.5rem 0;
+  color: var(--color-accent);
+  font-size: 1.25rem;
+  font-weight: 600;
+}
+
+.weave-drag-message p {
+  margin: 0;
+  color: var(--text-muted);
+  font-size: 0.875rem;
+}
+
+@keyframes dragPulse {
+  0%, 100% {
+    border-color: var(--color-accent);
+    background: rgba(var(--color-accent-rgb), 0.1);
+  }
+  50% {
+    border-color: var(--text-accent);
+    background: rgba(var(--color-accent-rgb), 0.2);
+  }
+}
+
+
+/* ===== 开始考试启动器 ===== */
+.weave-exam-start-launcher-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+  margin: 0.75rem 0 1rem;
+}
+
+.weave-exam-start-launcher-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 0.55rem 0.75rem;
+  border-radius: var(--radius-m);
+  background: var(--background-secondary);
+}
+
+.weave-exam-start-launcher-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  justify-content: flex-end;
+}
+
+/* ===== .qbank → Markdown 迁移模态 ===== */
+.modal.weave-exam-qbank-migrate-modal {
+  --weave-obsidian-modal-width: min(560px, 92vw);
+  --weave-obsidian-modal-max-width: 560px;
+  --weave-obsidian-modal-max-height: min(780px, 88vh);
+  --weave-obsidian-modal-overflow: hidden;
+}
+
+.weave-exam-qbank-migrate-content {
+  --weave-obsidian-modal-content-overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  padding: 0;
+}
+
+.weave-exam-qbank-migrate-body {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  padding: 0.25rem 0.25rem 0.5rem;
+  overflow-y: auto;
+  min-height: 0;
+  flex: 1 1 auto;
+}
+
+.weave-exam-qbank-migrate-lead {
+  margin: 0;
+  font-size: var(--font-ui-small);
+  line-height: 1.5;
+  color: var(--text-muted);
+}
+
+.weave-exam-qbank-migrate-notice {
+  display: flex;
+  gap: 0.75rem;
+  padding: 0.7rem 0.85rem;
+  border-radius: var(--radius-m);
+  border: 1px solid color-mix(in srgb, var(--text-warning, #b47828) 18%, transparent);
+  background: color-mix(in srgb, var(--text-warning, #b47828) 8%, transparent);
+  position: relative;
+}
+
+.weave-exam-qbank-migrate-notice::before {
+  content: "";
+  width: 3px;
+  align-self: stretch;
+  border-radius: 2px;
+  flex-shrink: 0;
+  background: color-mix(in srgb, var(--text-warning, #b47828) 60%, transparent);
+}
+
+.weave-exam-qbank-migrate-notice-text {
+  margin: 0;
+  font-size: var(--font-ui-small);
+  line-height: 1.55;
+  color: var(--text-warning, var(--text-muted));
+}
+
+.weave-exam-qbank-migrate-notice-text strong {
+  font-weight: 650;
+  color: var(--text-normal);
+}
+
+.weave-exam-qbank-migrate-field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+
+.weave-exam-qbank-migrate-field-label-row {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+.weave-exam-qbank-migrate-field-label {
+  font-size: var(--font-ui-small);
+  font-weight: 600;
+  color: var(--text-normal);
+}
+
+.weave-exam-qbank-migrate-field-hint,
+.weave-exam-qbank-migrate-field-desc {
+  font-size: var(--font-ui-smaller);
+  color: var(--text-faint);
+}
+
+.weave-exam-qbank-migrate-output-setting {
+  border: none;
+  padding: 0;
+}
+
+.weave-exam-qbank-migrate-output-setting .setting-item-info {
+  display: none;
+}
+
+.weave-exam-qbank-migrate-output-setting .setting-item-control {
+  width: 100%;
+  justify-content: stretch;
+}
+
+.weave-exam-qbank-migrate-output-input {
+  width: 100%;
+  font-family: var(--font-monospace);
+  font-size: var(--font-ui-small);
+}
+
+.weave-exam-qbank-migrate-list-section {
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+  min-height: 0;
+  flex: 1 1 auto;
+}
+
+.weave-exam-qbank-migrate-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+.weave-exam-qbank-migrate-status {
+  font-size: var(--font-ui-small);
+  color: var(--text-muted);
+}
+
+.weave-exam-qbank-migrate-status em {
+  font-style: normal;
+  font-weight: 650;
+  color: var(--text-normal);
+  font-variant-numeric: tabular-nums;
+}
+
+.weave-exam-qbank-migrate-tools {
+  display: flex;
+  gap: 0.15rem;
+  flex-shrink: 0;
+}
+
+.weave-exam-qbank-migrate-text-btn {
+  border: none;
+  background: transparent;
+  color: var(--text-accent);
+  font: inherit;
+  font-size: var(--font-ui-smaller);
+  font-weight: 550;
+  padding: 0.2rem 0.45rem;
+  border-radius: var(--radius-s);
+  cursor: pointer;
+}
+
+.weave-exam-qbank-migrate-text-btn:hover {
+  background: var(--background-modifier-hover);
+}
+
+.weave-exam-qbank-migrate-text-btn.is-muted {
+  color: var(--text-muted);
+}
+
+.weave-exam-qbank-migrate-list {
+  border: 1px solid var(--background-modifier-border);
+  border-radius: var(--radius-m);
+  background: var(--background-primary);
+  overflow-y: auto;
+  max-height: min(320px, 42vh);
+}
+
+.weave-exam-qbank-migrate-empty {
+  padding: 1rem 0.9rem;
+  font-size: var(--font-ui-small);
+  color: var(--text-faint);
+}
+
+.weave-exam-qbank-migrate-row {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 0.75rem;
+  align-items: center;
+  padding: 0.7rem 0.85rem;
+  border-bottom: 1px solid var(--background-modifier-border);
+  cursor: pointer;
+  transition: background 0.12s ease, opacity 0.12s ease;
+}
+
+.weave-exam-qbank-migrate-row:last-child {
+  border-bottom: none;
+}
+
+.weave-exam-qbank-migrate-row:hover {
+  background: var(--background-modifier-hover);
+}
+
+.weave-exam-qbank-migrate-row.is-off {
+  opacity: 0.55;
+}
+
+.weave-exam-qbank-migrate-row-main {
+  min-width: 0;
+}
+
+.weave-exam-qbank-migrate-row-name {
+  font-size: var(--font-ui-small);
+  font-weight: 550;
+  color: var(--text-normal);
+  line-height: 1.35;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.weave-exam-qbank-migrate-row-meta {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  margin-top: 0.2rem;
+  min-width: 0;
+}
+
+.weave-exam-qbank-migrate-chip {
+  flex-shrink: 0;
+  font-size: var(--font-ui-smaller);
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  color: var(--text-muted);
+  background: var(--background-secondary);
+  border: 1px solid var(--background-modifier-border);
+  padding: 0.05rem 0.4rem;
+  border-radius: 999px;
+}
+
+.weave-exam-qbank-migrate-chip.is-bak {
+  color: var(--text-warning, var(--text-muted));
+  background: color-mix(in srgb, var(--text-warning, #b47828) 10%, transparent);
+  border-color: color-mix(in srgb, var(--text-warning, #b47828) 18%, transparent);
+}
+
+.weave-exam-qbank-migrate-row-path {
+  font-size: var(--font-ui-smaller);
+  color: var(--text-faint);
+  font-family: var(--font-monospace);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  min-width: 0;
+}
+
+.weave-exam-qbank-migrate-toggle-host {
+  flex-shrink: 0;
+}
+
+.weave-exam-qbank-migrate-toggle-setting {
+  border: none;
+  padding: 0;
+}
+
+.weave-exam-qbank-migrate-toggle-setting .setting-item-info {
+  display: none;
+}
+
+.weave-exam-qbank-migrate-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+  margin-top: 0.75rem;
+  padding-top: 0.85rem;
+  border-top: 1px solid var(--background-modifier-border);
+}
+
+.weave-exam-qbank-migrate-footer-left,
+.weave-exam-qbank-migrate-footer-right {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  flex-wrap: wrap;
+}
+
+.weave-exam-qbank-migrate-selected-hint {
+  font-size: var(--font-ui-smaller);
+  color: var(--text-faint);
+  font-variant-numeric: tabular-nums;
+  margin-right: 0.15rem;
+}
+
+@media (max-width: 520px) {
+  .weave-exam-qbank-migrate-footer-left,
+  .weave-exam-qbank-migrate-footer-right {
+    width: 100%;
+  }
+
+  .weave-exam-qbank-migrate-footer-right {
+    justify-content: flex-end;
+  }
+
+  .weave-exam-qbank-migrate-list {
+    max-height: min(240px, 36vh);
+  }
+}
+
+/* ===== 增量阅读 - 锚点高亮样式 ===== */
+/* ✅ 移除 !important：使用更具体的选择器 */
+.weave-app .weave-anchor-highlight {
+  background-color: var(--text-highlight-bg, rgba(255, 208, 0, 0.4));
+  animation: weave-anchor-flash 2s ease-out forwards;
+}
+
+@keyframes weave-anchor-flash {
+  0% {
+    background-color: var(--text-highlight-bg, rgba(255, 208, 0, 0.6));
+  }
+  50% {
+    background-color: var(--text-highlight-bg, rgba(255, 208, 0, 0.3));
+  }
+  100% {
+    background-color: transparent;
+  }
+}

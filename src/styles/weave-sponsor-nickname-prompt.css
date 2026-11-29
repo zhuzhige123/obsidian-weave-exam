@@ -1,0 +1,321 @@
+/**
+ * Sponsor nickname / silent-support prompt (legacy activated users).
+ * Matches the activation success receipt + sponsor field language.
+ */
+
+.modal.weave-sponsor-nickname-prompt-modal {
+	--weave-gate-ink: var(--text-normal);
+	--weave-gate-faint: var(--text-muted);
+	--weave-gate-line: var(--background-modifier-border);
+	--weave-gate-surface: var(--background-primary, #fff);
+	max-width: 440px;
+}
+
+.weave-sponsor-nickname-prompt-modal__native-title {
+	display: none;
+}
+
+.weave-sponsor-nickname-prompt-modal .modal-content {
+	padding-top: 0.35rem;
+	padding-bottom: 0.85rem;
+}
+
+.weave-sponsor-nickname-prompt-modal .weave-license-gate__success {
+	display: flex;
+	flex-direction: column;
+	align-items: stretch;
+	gap: 0;
+	padding-top: 4px;
+}
+
+.weave-sponsor-nickname-prompt-modal .weave-license-gate__eyebrow {
+	margin: 0 0 18px;
+	font-size: 11px;
+	font-weight: 600;
+	letter-spacing: 0.08em;
+	text-transform: uppercase;
+	color: var(--weave-gate-faint);
+}
+
+.weave-sponsor-nickname-prompt-modal .weave-license-gate__success-head {
+	display: flex;
+	align-items: flex-start;
+	gap: 14px;
+	margin-bottom: 18px;
+}
+
+.weave-sponsor-nickname-prompt-modal .weave-license-gate__thanks-icon--inline {
+	width: 40px;
+	height: 40px;
+	margin: 0;
+	flex: 0 0 auto;
+	border-radius: 50%;
+	border: 1.5px solid var(--weave-gate-ink);
+	display: grid;
+	place-items: center;
+	color: var(--weave-gate-ink);
+	background: transparent;
+}
+
+.weave-sponsor-nickname-prompt-modal .weave-license-gate__thanks-icon--inline .svg-icon,
+.weave-sponsor-nickname-prompt-modal .weave-license-gate__thanks-icon--inline svg {
+	width: 18px;
+	height: 18px;
+}
+
+.weave-sponsor-nickname-prompt-modal .weave-license-gate__success-head-copy {
+	min-width: 0;
+	flex: 1 1 auto;
+}
+
+.weave-sponsor-nickname-prompt-modal .weave-license-gate__title {
+	margin: 0 0 4px;
+	font-size: 1.35rem;
+	font-weight: 650;
+	line-height: 1.25;
+	color: var(--weave-gate-ink);
+	text-align: left;
+}
+
+.weave-sponsor-nickname-prompt-modal .weave-license-gate__subtitle {
+	margin: 0;
+	font-size: var(--font-ui-small, 0.9rem);
+	line-height: 1.45;
+	color: var(--weave-gate-faint);
+	text-align: left;
+}
+
+.weave-sponsor-nickname-prompt-modal .weave-license-gate__receipt {
+	display: flex;
+	flex-direction: column;
+	margin: 0 0 18px;
+	padding: 4px 16px;
+	border-radius: 12px;
+	background: var(--background-secondary, color-mix(in srgb, var(--weave-gate-ink) 4%, transparent));
+	border: 1px solid var(--weave-gate-line);
+}
+
+.weave-sponsor-nickname-prompt-modal .weave-license-gate__receipt-row {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 12px;
+	padding: 12px 0;
+	border-bottom: 1px solid var(--weave-gate-line);
+}
+
+.weave-sponsor-nickname-prompt-modal .weave-license-gate__receipt-row:last-child {
+	border-bottom: none;
+}
+
+.weave-sponsor-nickname-prompt-modal .weave-license-gate__receipt-label {
+	font-size: 12px;
+	color: var(--weave-gate-faint);
+	flex: 0 0 auto;
+}
+
+.weave-sponsor-nickname-prompt-modal .weave-license-gate__receipt-value {
+	display: inline-flex;
+	align-items: center;
+	justify-content: flex-end;
+	flex-wrap: wrap;
+	gap: 6px;
+	font-size: var(--font-ui-smaller, 0.85rem);
+	color: var(--weave-gate-ink);
+	text-align: right;
+	min-width: 0;
+}
+
+.weave-sponsor-nickname-prompt-modal .weave-license-gate__receipt-mono {
+	font-family: var(--font-monospace);
+	letter-spacing: 0.02em;
+}
+
+.weave-sponsor-nickname-prompt-modal .weave-license-gate__receipt-badge {
+	display: inline-flex;
+	padding: 0.12rem 0.45rem;
+	border-radius: 999px;
+	background: color-mix(in srgb, var(--color-purple, #8b5cf6) 16%, transparent);
+	color: var(--color-purple, #7c3aed);
+	font-size: 0.7rem;
+	font-weight: 600;
+}
+
+.weave-sponsor-nickname-prompt-modal .weave-license-gate__field--sponsor {
+	display: flex;
+	flex-direction: column;
+	gap: 10px;
+	margin: 0 0 14px;
+}
+
+.weave-sponsor-nickname-prompt-modal .weave-license-gate__sponsor-head {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 10px;
+	min-width: 0;
+}
+
+.weave-sponsor-nickname-prompt-modal .weave-license-gate__label {
+	font-size: 12px;
+	font-weight: 500;
+	color: var(--weave-gate-faint);
+}
+
+.weave-sponsor-nickname-prompt-modal .weave-license-gate__sponsor-toggle {
+	display: inline-flex;
+	align-items: center;
+	padding: 2px;
+	border-radius: 999px;
+	border: 1px solid var(--weave-gate-line);
+	background: transparent;
+	flex: 0 0 auto;
+}
+
+.modal.weave-sponsor-nickname-prompt-modal button.weave-license-gate__sponsor-toggle-btn,
+.modal.weave-sponsor-nickname-prompt-modal button.weave-license-gate__sponsor-toggle-btn:hover,
+.modal.weave-sponsor-nickname-prompt-modal button.weave-license-gate__sponsor-toggle-btn:focus,
+.modal.weave-sponsor-nickname-prompt-modal button.weave-license-gate__sponsor-toggle-btn:active,
+.modal.weave-sponsor-nickname-prompt-modal button.weave-license-gate__sponsor-toggle-btn:focus-visible {
+	appearance: none;
+	-webkit-appearance: none;
+	margin: 0;
+	padding: 4px 10px;
+	min-height: 0;
+	height: auto;
+	border: none;
+	border-radius: 999px;
+	background: transparent;
+	box-shadow: none;
+	color: var(--weave-gate-faint);
+	font: inherit;
+	font-size: 11px;
+	font-weight: 500;
+	line-height: 1.2;
+	cursor: pointer;
+	outline: none;
+}
+
+.modal.weave-sponsor-nickname-prompt-modal button.weave-license-gate__sponsor-toggle-btn.is-active,
+.modal.weave-sponsor-nickname-prompt-modal button.weave-license-gate__sponsor-toggle-btn.is-active:hover {
+	background: var(--background-modifier-hover, color-mix(in srgb, var(--weave-gate-ink) 8%, transparent));
+	color: var(--weave-gate-ink);
+	box-shadow: 0 1px 2px color-mix(in srgb, var(--weave-gate-ink) 8%, transparent);
+}
+
+.modal.weave-sponsor-nickname-prompt-modal button.weave-license-gate__sponsor-toggle-btn:disabled {
+	opacity: 0.55;
+	cursor: not-allowed;
+}
+
+.weave-sponsor-nickname-prompt-modal .weave-license-gate__control {
+	display: flex;
+	align-items: center;
+	min-height: 0;
+	padding: 0 0 10px;
+	border: none;
+	border-bottom: 1px solid var(--weave-gate-line);
+	background: transparent;
+}
+
+.weave-sponsor-nickname-prompt-modal .weave-license-gate__control:focus-within {
+	border-bottom-color: var(--weave-gate-ink);
+}
+
+.modal.weave-sponsor-nickname-prompt-modal .weave-license-gate__control .weave-license-gate__input,
+.modal.weave-sponsor-nickname-prompt-modal .weave-license-gate__control input.weave-license-gate__input {
+	flex: 1 1 auto;
+	min-width: 0;
+	width: 100%;
+	margin: 0;
+	padding: 4px 0;
+	border: none;
+	border-radius: 0;
+	outline: none;
+	background: transparent;
+	box-shadow: none;
+	color: var(--weave-gate-ink);
+	font: inherit;
+	font-size: 0.95rem;
+	line-height: 1.4;
+}
+
+.weave-sponsor-nickname-prompt-modal .weave-license-gate__field-hint,
+.weave-sponsor-nickname-prompt-modal .weave-license-gate__anonymous-note {
+	margin: 2px 0 0;
+	font-size: 12px;
+	line-height: 1.45;
+	color: var(--weave-gate-faint);
+}
+
+.weave-sponsor-nickname-prompt-modal__error {
+	margin: 0 0 12px;
+	color: var(--text-error);
+	font-size: var(--font-ui-smaller, 0.85rem);
+}
+
+.weave-sponsor-nickname-prompt-modal .weave-license-gate__success-actions {
+	display: grid;
+	grid-template-columns: 1fr 1fr;
+	gap: 10px;
+}
+
+.modal.weave-sponsor-nickname-prompt-modal button.weave-license-gate__btn,
+.modal.weave-sponsor-nickname-prompt-modal button.weave-license-gate__btn:hover,
+.modal.weave-sponsor-nickname-prompt-modal button.weave-license-gate__btn:focus,
+.modal.weave-sponsor-nickname-prompt-modal button.weave-license-gate__btn:active,
+.modal.weave-sponsor-nickname-prompt-modal button.weave-license-gate__btn:focus-visible {
+	appearance: none;
+	-webkit-appearance: none;
+	width: 100%;
+	margin: 0;
+	min-height: 2.5rem;
+	padding: 0.65rem 0.9rem;
+	border-radius: 10px;
+	box-shadow: none;
+	font: inherit;
+	font-size: 0.9rem;
+	cursor: pointer;
+	outline: none;
+}
+
+.modal.weave-sponsor-nickname-prompt-modal button.weave-license-gate__btn--primary,
+.modal.weave-sponsor-nickname-prompt-modal button.weave-license-gate__btn--primary:hover {
+	border: none;
+	background: var(--weave-gate-ink);
+	color: var(--weave-gate-surface);
+	font-weight: 600;
+}
+
+.modal.weave-sponsor-nickname-prompt-modal button.weave-license-gate__btn--ghost,
+.modal.weave-sponsor-nickname-prompt-modal button.weave-license-gate__btn--ghost:hover {
+	border: 1px solid var(--weave-gate-line);
+	background: transparent;
+	color: var(--weave-gate-ink);
+	font-weight: 500;
+}
+
+.modal.weave-sponsor-nickname-prompt-modal button.weave-license-gate__btn--ghost:hover:not(:disabled) {
+	background: var(--background-modifier-hover);
+}
+
+.modal.weave-sponsor-nickname-prompt-modal button.weave-license-gate__btn:disabled {
+	opacity: 0.45;
+	cursor: not-allowed;
+}
+
+.weave-sponsor-nickname-prompt-modal .weave-license-gate__assurance {
+	margin: 16px 0 0;
+	padding: 0;
+	border: none;
+	font-size: 12px;
+	color: var(--weave-gate-faint);
+	line-height: 1.45;
+	text-align: center;
+}
+
+@media (max-width: 420px) {
+	.weave-sponsor-nickname-prompt-modal .weave-license-gate__success-actions {
+		grid-template-columns: 1fr;
+	}
+}

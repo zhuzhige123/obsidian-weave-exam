@@ -1,0 +1,404 @@
+ 
+.weave-vertical-toolbar {
+  width: 70px;
+  flex: 1 1 auto;
+  min-height: 0;
+  box-sizing: border-box;
+  background: var(--background-secondary);
+  border-left: 1px solid var(--background-modifier-border);
+  display: flex;
+  flex-direction: column;
+  padding: 1rem 0;
+  gap: 1.5rem;
+  overflow-y: auto;
+  overflow-x: hidden;
+  /* 隐藏滚动条，保留滚轮 / 触控滚动 */
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+.weave-vertical-toolbar::-webkit-scrollbar {
+  width: 0;
+  height: 0;
+  display: none;
+}
+
+.weave-vertical-toolbar .toolbar-section {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1rem;
+}
+
+.weave-vertical-toolbar .timer-section {
+  width: 100%;
+  box-sizing: border-box;
+  padding-inline: 0.28rem;
+  border-bottom: 1px solid var(--background-modifier-border);
+  padding-bottom: 1rem;
+  gap: 0;
+}
+
+/* 方案 C：单框双行计时；标签默认折叠，悬停/焦点/钉住时在框内展开 */
+.weave-vertical-toolbar .timer-merged {
+  appearance: none;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  width: 100%;
+  min-width: 0;
+  height: auto;
+  min-height: 0;
+  max-height: none;
+  box-sizing: border-box;
+  margin: 0;
+  /* 外框内边距要够：避免圆角 + overflow 裁切数字上下沿 */
+  padding: 0.42rem 0.2rem;
+  border: 1px solid var(--background-modifier-border);
+  border-radius: var(--radius-s, 8px);
+  background: var(--background-primary);
+  color: inherit;
+  font: inherit;
+  line-height: normal;
+  text-align: center;
+  cursor: pointer;
+  position: relative;
+  /* 不用 hidden：圆角裁切会吃掉紧贴边缘的字形 */
+  overflow: visible;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.08);
+  transition:
+    border-color var(--anim-duration-fast, 140ms) ease,
+    box-shadow var(--anim-duration-fast, 140ms) ease,
+    padding 0.16s ease;
+  animation: weave-toolbar-timer-pulse 3s ease-in-out infinite;
+}
+
+.weave-vertical-toolbar .timer-merged:hover,
+.weave-vertical-toolbar .timer-merged:focus-visible,
+.weave-vertical-toolbar .timer-merged.is-open {
+  border-color: color-mix(in srgb, var(--color-accent) 42%, var(--background-modifier-border));
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  /* 标签展开时略增底内边距，避免末行标签贴边 */
+  padding: 0.42rem 0.2rem 0.48rem;
+  /* 展开态停掉脉冲，避免动画盖住悬停阴影 */
+  animation: none;
+}
+
+.weave-vertical-toolbar .timer-merged:focus-visible {
+  outline: 2px solid var(--background-modifier-border-focus, var(--interactive-accent));
+  outline-offset: 1px;
+}
+
+.weave-vertical-toolbar .timer-row {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-width: 0;
+  width: 100%;
+  box-sizing: border-box;
+  padding: 0.34rem 0.12rem;
+  border-radius: 5px;
+  gap: 0;
+  /* 保证数字行至少能完整容纳 monospace 字形 */
+  min-height: 1.55rem;
+}
+
+.weave-vertical-toolbar .timer-row.is-current {
+  background: color-mix(in srgb, var(--color-accent) 14%, var(--background-primary));
+}
+
+.weave-vertical-toolbar .timer-row.is-average {
+  background: color-mix(in srgb, var(--text-success) 14%, var(--background-primary));
+}
+
+.weave-vertical-toolbar .timer-row-divider {
+  display: block;
+  width: 52%;
+  height: 1px;
+  margin: 0.1rem auto;
+  flex-shrink: 0;
+  background: var(--background-modifier-border);
+  opacity: 0.85;
+}
+
+.weave-vertical-toolbar .timer-text {
+  display: block;
+  font-size: 0.82rem;
+  font-weight: 700;
+  font-family: var(--font-monospace);
+  letter-spacing: 0.12px;
+  line-height: 1.35;
+  font-variant-numeric: tabular-nums;
+  /* 防止部分主题把 button 内文字行高压扁 */
+  padding-block: 0.05rem;
+}
+
+.weave-vertical-toolbar .timer-row.is-current .timer-text {
+  /* 用可读文本色，避免深色主题下 color-accent 过暗 */
+  color: var(--text-accent);
+}
+
+.weave-vertical-toolbar .timer-row.is-average .timer-text {
+  color: var(--text-success);
+}
+
+.theme-dark .weave-vertical-toolbar .timer-row.is-current .timer-text {
+  color: color-mix(in srgb, var(--text-accent) 50%, #ffffff 50%);
+}
+
+.theme-dark .weave-vertical-toolbar .timer-row.is-average .timer-text {
+  color: color-mix(in srgb, var(--text-success) 55%, #ffffff 45%);
+}
+
+.weave-vertical-toolbar .timer-label {
+  display: block;
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 100%;
+  margin: 0;
+  padding: 0 0.08rem;
+  font-size: 0.5rem;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+  line-height: 1.2;
+  color: var(--text-muted);
+  text-align: center;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  opacity: 0;
+  max-height: 0;
+  height: 0;
+  pointer-events: none;
+  transition:
+    opacity 0.14s ease,
+    max-height 0.16s ease,
+    margin 0.14s ease,
+    height 0.16s ease;
+}
+
+.weave-vertical-toolbar .timer-merged:hover .timer-label,
+.weave-vertical-toolbar .timer-merged:focus-visible .timer-label,
+.weave-vertical-toolbar .timer-merged.is-open .timer-label {
+  opacity: 1;
+  max-height: 1.35em;
+  height: auto;
+  margin-top: 0.14rem;
+}
+
+/* 末行标签与底框：展开时多留一点底部呼吸空间 */
+.weave-vertical-toolbar .timer-merged:hover .timer-row.is-average,
+.weave-vertical-toolbar .timer-merged:focus-visible .timer-row.is-average,
+.weave-vertical-toolbar .timer-merged.is-open .timer-row.is-average {
+  padding-bottom: 0.3rem;
+}
+
+.weave-vertical-toolbar.compact .timer-merged {
+  padding: 0.38rem 0.16rem;
+  border-radius: 7px;
+}
+
+.weave-vertical-toolbar.compact .timer-merged:hover,
+.weave-vertical-toolbar.compact .timer-merged:focus-visible,
+.weave-vertical-toolbar.compact .timer-merged.is-open {
+  padding: 0.38rem 0.16rem 0.44rem;
+}
+
+.weave-vertical-toolbar.compact .timer-row {
+  padding: 0.3rem 0.08rem;
+  min-height: 1.45rem;
+}
+
+.weave-vertical-toolbar.compact .timer-merged:hover .timer-row.is-average,
+.weave-vertical-toolbar.compact .timer-merged:focus-visible .timer-row.is-average,
+.weave-vertical-toolbar.compact .timer-merged.is-open .timer-row.is-average {
+  padding-bottom: 0.34rem;
+}
+
+.weave-vertical-toolbar.compact .timer-text {
+  font-size: 0.74rem;
+  letter-spacing: 0;
+  line-height: 1.35;
+}
+
+.weave-vertical-toolbar.compact .timer-label {
+  font-size: 0.48rem;
+  letter-spacing: 0;
+}
+
+@media (max-width: 1360px) {
+  .weave-vertical-toolbar .timer-section {
+    padding-inline: 0.2rem;
+  }
+
+  .weave-vertical-toolbar .timer-merged {
+    padding: 0.38rem 0.16rem;
+    border-radius: 7px;
+  }
+
+  .weave-vertical-toolbar .timer-merged:hover,
+  .weave-vertical-toolbar .timer-merged:focus-visible,
+  .weave-vertical-toolbar .timer-merged.is-open {
+    padding: 0.38rem 0.16rem 0.44rem;
+  }
+
+  .weave-vertical-toolbar .timer-row {
+    padding: 0.3rem 0.08rem;
+    min-height: 1.45rem;
+  }
+
+  .weave-vertical-toolbar .timer-text {
+    font-size: 0.74rem;
+    line-height: 1.35;
+  }
+
+  .weave-vertical-toolbar .timer-label {
+    font-size: 0.48rem;
+    letter-spacing: 0;
+  }
+}
+
+@keyframes weave-toolbar-timer-pulse {
+  0%, 100% {
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+  }
+  50% {
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  }
+}
+
+.weave-vertical-toolbar .actions-section {
+  gap: 0.875rem;
+  /* 给首个功能键悬停上浮（translateY）留出空间，避免上缘被 overflow 裁切 */
+  padding-top: 6px;
+  box-sizing: border-box;
+}
+
+.weave-vertical-toolbar .toolbar-btn {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0;
+  background: var(--background-primary);
+  border: 1px solid var(--background-modifier-border);
+  cursor: pointer;
+  transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+  padding: 0.5rem 0.25rem;
+  border-radius: 0.75rem;
+  color: var(--text-muted);
+  min-height: 50px;
+  width: 50px;
+  position: relative;
+  overflow: hidden;
+}
+
+.weave-vertical-toolbar .toolbar-btn:hover {
+  background: var(--background-modifier-hover);
+  border-color: var(--text-accent);
+  color: var(--text-normal);
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+.weave-vertical-toolbar .toolbar-btn:active {
+  transform: translateY(-1px);
+  transition: transform 0.1s ease;
+}
+
+.weave-vertical-toolbar .toolbar-btn:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.weave-vertical-toolbar .toolbar-btn.active {
+  background: color-mix(in srgb, var(--interactive-accent) 15%, transparent);
+  color: var(--interactive-accent);
+  border-color: var(--interactive-accent);
+}
+
+.weave-vertical-toolbar .btn-label {
+  display: block;
+  font-size: 0.7rem;
+  font-weight: 600;
+  text-align: center;
+  line-height: 1.1;
+  letter-spacing: 0.25px;
+  transition: opacity 0.2s ease, max-height 0.2s ease;
+  opacity: 0;
+  max-height: 0;
+  overflow: hidden;
+  margin: 0;
+  padding: 0;
+}
+
+.weave-vertical-toolbar .toolbar-btn:hover .btn-label,
+.weave-vertical-toolbar .toolbar-btn:focus-visible .btn-label {
+  opacity: 1;
+  max-height: 20px;
+  margin-top: 0.25rem;
+}
+
+.weave-vertical-toolbar .edit-btn:hover {
+  color: var(--weave-info, #60a5fa);
+}
+
+.weave-vertical-toolbar .delete-btn:hover {
+  color: var(--weave-error, #f87171);
+}
+
+.weave-vertical-toolbar .reminder-btn:hover {
+  color: var(--weave-warning, #fbbf24);
+}
+
+.weave-vertical-toolbar .extract-btn:hover {
+  color: var(--weave-success, #4ade80);
+}
+
+.weave-vertical-toolbar .favorite-btn:hover {
+  color: var(--weave-warning, #fbbf24);
+}
+
+.weave-vertical-toolbar .favorite-btn.favorited {
+  color: var(--weave-warning, #fbbf24);
+}
+
+.weave-vertical-toolbar .priority-btn:hover {
+  background: var(--background-modifier-hover);
+}
+
+.weave-vertical-toolbar .priority-indicator {
+  font-size: 18px;
+  font-weight: bold;
+  letter-spacing: -2px;
+  line-height: 1;
+  color: inherit;
+}
+
+.weave-vertical-toolbar.compact {
+  width: 70px;
+  padding: 1rem 0;
+  gap: 1.5rem;
+}
+
+.weave-vertical-toolbar.compact .toolbar-btn {
+  width: 50px;
+  min-height: 50px;
+  padding: 0.5rem 0.25rem;
+  gap: 0;
+}
+
+.weave-vertical-toolbar.compact .btn-label {
+  opacity: 0;
+  max-height: 0;
+  overflow: hidden;
+  margin: 0;
+  padding: 0;
+}
+
+.weave-vertical-toolbar.compact .toolbar-btn:hover .btn-label,
+.weave-vertical-toolbar.compact .toolbar-btn:focus-visible .btn-label {
+  opacity: 1;
+  max-height: 20px;
+  margin-top: 0.25rem;
+}

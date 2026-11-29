@@ -1,0 +1,274 @@
+/**
+ * 学习侧栏浮窗（提醒 / 同类 study-side-panel）共享样式。
+ * FloatingMenu 使用 class="weave-study-side-panel-menu"，portal 到 body 后仍依赖本文件。
+ * 宿主外壳透明，由内部 .study-side-panel 承担圆角与阴影，避免双层框导致关闭钮「浮出」。
+ */
+
+.weave-floating-menu.weave-study-side-panel-menu {
+  --weave-study-panel-bg: var(
+    --weave-elevated-background,
+    var(--background-secondary)
+  );
+  --weave-study-panel-alt-bg: color-mix(
+    in srgb,
+    var(--weave-study-panel-bg) 88%,
+    var(--background-primary)
+  );
+  --weave-study-page-bg: var(--background-primary);
+
+  min-width: 0;
+  max-width: none;
+  width: max-content;
+  padding: 0;
+  background: transparent;
+  border: none;
+  box-shadow: none;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+  overflow: visible;
+  animation: none;
+}
+
+.weave-floating-menu.weave-study-side-panel-menu .study-side-panel,
+.weave-floating-menu.weave-study-side-panel-menu .reminder-modal,
+.weave-floating-menu.weave-study-side-panel-menu .priority-modal {
+  position: relative;
+  box-sizing: border-box;
+  min-width: 300px;
+  max-width: 340px;
+  max-height: min(70vh, 720px);
+  overflow: hidden;
+  background: var(--weave-study-panel-bg);
+  border: 1px solid var(--background-modifier-border);
+  border-radius: 12px;
+  box-shadow: var(--shadow-s, 0 8px 24px rgba(0, 0, 0, 0.12));
+  animation: weave-study-side-panel-slide-in 0.2s ease-out;
+}
+
+@keyframes weave-study-side-panel-slide-in {
+  from {
+    opacity: 0;
+    transform: translateX(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+.weave-floating-menu.weave-study-side-panel-menu .modal-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  padding: 1rem 1.5rem;
+  border-bottom: 1px solid var(--background-modifier-border);
+  background: var(--weave-study-panel-alt-bg);
+}
+
+.weave-floating-menu.weave-study-side-panel-menu .modal-header h3 {
+  margin: 0;
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: var(--text-normal);
+}
+
+.weave-floating-menu.weave-study-side-panel-menu .modal-close {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: var(--clickable-icon-size, 28px);
+  height: var(--clickable-icon-size, 28px);
+  margin: 0;
+  padding: 0;
+  border: none;
+  border-radius: var(--radius-s, 0.25rem);
+  background: transparent;
+  box-shadow: none;
+  color: var(--text-muted);
+  font-size: 1.2rem;
+  line-height: 1;
+  cursor: pointer;
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.weave-floating-menu.weave-study-side-panel-menu .modal-close:hover {
+  background: var(--background-modifier-hover);
+  color: var(--text-normal);
+}
+
+.weave-floating-menu.weave-study-side-panel-menu .modal-body {
+  padding: 1.5rem;
+}
+
+.weave-floating-menu.weave-study-side-panel-menu .modal-description {
+  margin: 0 0 1rem;
+  color: var(--text-normal);
+  font-size: 0.95rem;
+  line-height: 1.5;
+}
+
+.weave-floating-menu.weave-study-side-panel-menu .form-group {
+  margin-bottom: 1rem;
+}
+
+.weave-floating-menu.weave-study-side-panel-menu .form-group label {
+  display: block;
+  margin-bottom: 0.5rem;
+  color: var(--text-normal);
+  font-weight: 500;
+  font-size: 0.9rem;
+}
+
+.weave-floating-menu.weave-study-side-panel-menu .date-input,
+.weave-floating-menu.weave-study-side-panel-menu .time-input {
+  --weave-reminder-field-bg: color-mix(
+    in srgb,
+    var(--weave-study-panel-bg) 84%,
+    var(--weave-study-page-bg)
+  );
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  box-sizing: border-box;
+  min-height: 2.75rem;
+  padding: 0.75rem;
+  border: 1.5px solid var(--background-modifier-border);
+  border-radius: 8px;
+  /* Chromium 对 time 控件更认 background-color；同时写 shorthand 兼容 date */
+  background: var(--weave-reminder-field-bg);
+  background-color: var(--weave-reminder-field-bg);
+  color: var(--text-normal);
+  font: inherit;
+  font-size: 0.95rem;
+  line-height: 1.25;
+  /* 让 Chromium 原生 date/time 内控件跟随当前主题，避免时间框落成白底直角 */
+  color-scheme: inherit;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+/*
+ * Electron/Chromium：type=time 的内部 shadow 常忽略外层圆角/背景。
+ * 用 appearance 压掉原生白底直角壳，与 date 共用同一套字段外观。
+ */
+.weave-floating-menu.weave-study-side-panel-menu .time-input {
+  -webkit-appearance: none;
+  appearance: none;
+}
+
+.weave-floating-menu.weave-study-side-panel-menu .date-input:focus,
+.weave-floating-menu.weave-study-side-panel-menu .time-input:focus {
+  outline: none;
+  border-color: var(--text-accent);
+  box-shadow: 0 0 0 2px color-mix(in srgb, var(--text-accent) 20%, transparent);
+}
+
+/* Chromium：统一日期/时间内部编辑区与指示器，避免 time 拆成白底碎块并挤到下方说明 */
+.weave-floating-menu.weave-study-side-panel-menu .date-input::-webkit-datetime-edit,
+.weave-floating-menu.weave-study-side-panel-menu .time-input::-webkit-datetime-edit {
+  display: inline-flex;
+  align-items: center;
+  min-width: 0;
+  padding: 0;
+  color: var(--text-normal);
+}
+
+.weave-floating-menu.weave-study-side-panel-menu .date-input::-webkit-datetime-edit-fields-wrapper,
+.weave-floating-menu.weave-study-side-panel-menu .time-input::-webkit-datetime-edit-fields-wrapper {
+  padding: 0;
+}
+
+.weave-floating-menu.weave-study-side-panel-menu .date-input::-webkit-calendar-picker-indicator,
+.weave-floating-menu.weave-study-side-panel-menu .time-input::-webkit-calendar-picker-indicator {
+  cursor: pointer;
+  margin-left: 0.25rem;
+  opacity: 0.75;
+}
+
+body.theme-dark .weave-floating-menu.weave-study-side-panel-menu .date-input,
+body.theme-dark .weave-floating-menu.weave-study-side-panel-menu .time-input {
+  color-scheme: dark;
+}
+
+body.theme-light .weave-floating-menu.weave-study-side-panel-menu .date-input,
+body.theme-light .weave-floating-menu.weave-study-side-panel-menu .time-input {
+  color-scheme: light;
+}
+
+.weave-floating-menu.weave-study-side-panel-menu .warning-message {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.5rem;
+  margin-top: 0.25rem;
+  padding: 0.75rem;
+  border: 1px solid color-mix(in srgb, var(--text-warning) 30%, transparent);
+  border-radius: 6px;
+  background: color-mix(in srgb, var(--text-warning) 10%, transparent);
+  color: var(--text-warning);
+  font-size: 0.85rem;
+  line-height: 1.45;
+}
+
+.weave-floating-menu.weave-study-side-panel-menu .modal-footer {
+  display: flex;
+  gap: 0.75rem;
+  justify-content: flex-end;
+  padding: 1rem 1.5rem;
+  background: var(--weave-study-panel-alt-bg);
+}
+
+.weave-floating-menu.weave-study-side-panel-menu .btn-secondary,
+.weave-floating-menu.weave-study-side-panel-menu .btn-primary {
+  min-width: 80px;
+  padding: 0.75rem 1.5rem;
+  border-radius: 6px;
+  border: none;
+  font-size: 0.9rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background-color 0.2s ease, transform 0.2s ease;
+}
+
+.weave-floating-menu.weave-study-side-panel-menu .btn-secondary {
+  background: var(--weave-study-page-bg);
+  color: var(--text-normal);
+  border: 1px solid var(--background-modifier-border);
+}
+
+.weave-floating-menu.weave-study-side-panel-menu .btn-secondary:hover {
+  background: var(--background-modifier-hover);
+}
+
+.weave-floating-menu.weave-study-side-panel-menu .btn-primary {
+  background: var(--text-accent);
+  color: var(--text-on-accent);
+}
+
+.weave-floating-menu.weave-study-side-panel-menu .btn-primary:hover {
+  background: color-mix(in srgb, var(--text-accent) 90%, black);
+  transform: translateY(-1px);
+}
+
+/* 移动端：侧栏浮窗改为视口居中，避免锚点缺失或窄屏错位 */
+body.is-mobile .weave-floating-menu.weave-study-side-panel-menu,
+body.is-phone .weave-floating-menu.weave-study-side-panel-menu {
+  top: 50% !important;
+  left: 50% !important;
+  transform: translate(-50%, -50%) !important;
+  width: min(92vw, 340px);
+  max-width: 92vw;
+  min-width: 0;
+}
+
+body.is-mobile .weave-floating-menu.weave-study-side-panel-menu .study-side-panel,
+body.is-mobile .weave-floating-menu.weave-study-side-panel-menu .reminder-modal,
+body.is-mobile .weave-floating-menu.weave-study-side-panel-menu .priority-modal,
+body.is-phone .weave-floating-menu.weave-study-side-panel-menu .study-side-panel,
+body.is-phone .weave-floating-menu.weave-study-side-panel-menu .reminder-modal,
+body.is-phone .weave-floating-menu.weave-study-side-panel-menu .priority-modal {
+  width: min(92vw, 340px);
+  min-width: 0;
+  max-width: 92vw;
+  max-height: min(78vh, 640px);
+}

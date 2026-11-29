@@ -1,0 +1,86 @@
+/**
+ * 片段制卡输入壳：常显边框与底色。
+ *
+ * 要点：
+ * - 边框颜色不能只用极浅的 --background-modifier-border（浅色主题下几乎看不见）
+ * - 用 text-muted 混合提高默认态对比，悬停/聚焦再加深
+ * - 底色用 --background-secondary，相对页面主底始终可辨
+ * - 边框画在 div 壳上；内层 input/textarea 去自有边框，避免和宿主悬停描边打架
+ */
+
+.weave-app .snippet-panel .snippet-field-shell {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+  width: 100%;
+  box-sizing: border-box;
+  border: 1px solid color-mix(in srgb, var(--text-muted) 42%, var(--background-modifier-border));
+  border-radius: var(--input-radius, var(--radius-s, 6px));
+  background-color: var(--background-secondary);
+  padding: 0 8px;
+  transition: border-color var(--anim-duration-fast, 0.15s) ease,
+    box-shadow var(--anim-duration-fast, 0.15s) ease;
+}
+
+.weave-app .snippet-panel .snippet-field-shell--textarea {
+  align-items: stretch;
+  padding: 8px 10px;
+}
+
+.weave-app .snippet-panel .snippet-field-shell:hover {
+  border-color: color-mix(in srgb, var(--text-muted) 58%, var(--background-modifier-border-hover, var(--background-modifier-border)));
+}
+
+.weave-app .snippet-panel .snippet-field-shell:focus-within {
+  border-color: var(--interactive-accent);
+  box-shadow: 0 0 0 2px var(--background-modifier-border-focus, transparent);
+}
+
+.weave-app .snippet-panel .snippet-field-shell > input.snippet-source-input,
+.weave-app .snippet-panel .snippet-field-shell > textarea.snippet-input {
+  flex: 1 1 auto;
+  min-width: 0;
+  width: 100%;
+  margin: 0;
+  border: none;
+  border-radius: 0;
+  background: transparent;
+  background-color: transparent;
+  box-shadow: none;
+  outline: none;
+  color: var(--text-normal);
+  font: inherit;
+  -webkit-appearance: none;
+  appearance: none;
+}
+
+.weave-app .snippet-panel .snippet-field-shell > input.snippet-source-input:hover,
+.weave-app .snippet-panel .snippet-field-shell > input.snippet-source-input:focus,
+.weave-app .snippet-panel .snippet-field-shell > input.snippet-source-input:focus-visible,
+.weave-app .snippet-panel .snippet-field-shell > textarea.snippet-input:hover,
+.weave-app .snippet-panel .snippet-field-shell > textarea.snippet-input:focus,
+.weave-app .snippet-panel .snippet-field-shell > textarea.snippet-input:focus-visible {
+  border: none;
+  background: transparent;
+  background-color: transparent;
+  box-shadow: none;
+  outline: none;
+}
+
+body.is-mobile .weave-app .snippet-panel .snippet-field-shell--textarea,
+body.is-phone .weave-app .snippet-panel .snippet-field-shell--textarea {
+  border: none;
+  border-radius: 0;
+  background: transparent;
+  padding: 0;
+  box-shadow: none;
+}
+
+body.is-mobile .weave-app .snippet-panel .snippet-field-shell--textarea:hover,
+body.is-mobile .weave-app .snippet-panel .snippet-field-shell--textarea:focus-within,
+body.is-phone .weave-app .snippet-panel .snippet-field-shell--textarea:hover,
+body.is-phone .weave-app .snippet-panel .snippet-field-shell--textarea:focus-within {
+  border-color: transparent;
+  box-shadow: none;
+}

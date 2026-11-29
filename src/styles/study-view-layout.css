@@ -1,0 +1,573 @@
+/**
+ * 学习相关视图共享布局。
+ * 包含：记忆学习、增量阅读、刷题学习。
+ */
+
+:root {
+  --weave-study-view-spacing: 12px;
+}
+
+/* ==================== 隐藏 Obsidian view-header（仅桌面端） ==================== */
+/* 移动端/手机保留 view-header（与 isWeaveMobileLayout：is-mobile | is-phone 对齐） */
+body:not(.is-mobile):not(.is-phone) .workspace-leaf-content[data-type="weave-study-view"] .view-header,
+body:not(.is-mobile):not(.is-phone) .workspace-leaf-content[data-type="weave-question-bank-view"] .view-header,
+body:not(.is-mobile):not(.is-phone) .workspace-leaf-content[data-type="weave-card-staging-view"] .view-header {
+  display: none;
+}
+
+/* ==================== 考试倒计时：官方 view-actions 紧凑芯片（移动端） ==================== */
+/* 暂停 + 时钟 + 时间合成一组；不显示「剩余」文案，避免与更多菜单挤成双层胶囊 */
+.workspace-leaf-content[data-type="weave-question-bank-view"] .view-actions .weave-exam-view-countdown {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  margin-right: 2px;
+  padding: 0 4px 0 0;
+  border: 0;
+  border-radius: var(--clickable-icon-radius, var(--radius-s, 4px));
+  background: transparent;
+  color: var(--text-normal);
+  cursor: default;
+  user-select: none;
+  pointer-events: auto;
+  max-width: none;
+  width: auto;
+  height: auto;
+  box-sizing: border-box;
+  flex-shrink: 0;
+  transition: opacity 0.3s ease;
+}
+
+.workspace-leaf-content[data-type="weave-question-bank-view"] .view-actions .weave-exam-view-countdown-pause {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--icon-size, 24px);
+  height: var(--icon-size, 24px);
+  padding: 0;
+  margin: 0;
+  border: 0;
+  border-radius: var(--clickable-icon-radius, var(--radius-s, 4px));
+  background: transparent;
+  color: var(--icon-color);
+  cursor: pointer;
+  flex-shrink: 0;
+  pointer-events: auto;
+}
+
+.workspace-leaf-content[data-type="weave-question-bank-view"] .view-actions .weave-exam-view-countdown-pause.is-hidden {
+  display: none;
+}
+
+.workspace-leaf-content[data-type="weave-question-bank-view"] .view-actions .weave-exam-view-countdown-pause:hover {
+  background: var(--background-modifier-hover);
+  color: var(--icon-color-hover, var(--text-normal));
+}
+
+.workspace-leaf-content[data-type="weave-question-bank-view"] .view-actions .weave-exam-view-countdown__icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0.75;
+  color: var(--icon-color);
+  flex-shrink: 0;
+  pointer-events: none;
+}
+
+.workspace-leaf-content[data-type="weave-question-bank-view"] .view-actions .weave-exam-view-countdown__icon svg {
+  width: 14px;
+  height: 14px;
+}
+
+.workspace-leaf-content[data-type="weave-question-bank-view"] .view-actions .weave-exam-view-countdown__value {
+  font-family: var(--font-monospace);
+  font-variant-numeric: tabular-nums;
+  font-size: 0.8125rem;
+  font-weight: 700;
+  color: var(--color-accent);
+  letter-spacing: 0.02em;
+  line-height: 1;
+  min-width: 2.75rem;
+  padding-right: 4px;
+  text-align: left;
+  flex-shrink: 0;
+  pointer-events: none;
+}
+
+.workspace-leaf-content[data-type="weave-question-bank-view"] .view-actions .weave-exam-view-countdown.is-warning .weave-exam-view-countdown__value {
+  color: var(--weave-warning, var(--color-yellow));
+}
+
+.workspace-leaf-content[data-type="weave-question-bank-view"] .view-actions .weave-exam-view-countdown.is-critical .weave-exam-view-countdown__value {
+  color: var(--weave-error, var(--color-red));
+  animation: weave-exam-view-countdown-pulse 2s ease-in-out infinite;
+}
+
+.workspace-leaf-content[data-type="weave-question-bank-view"] .view-actions .weave-exam-view-countdown.is-paused {
+  opacity: 0.7;
+}
+
+.workspace-leaf-content[data-type="weave-question-bank-view"] .view-actions .weave-exam-view-countdown.is-paused .weave-exam-view-countdown__value {
+  color: var(--text-muted);
+}
+
+@keyframes weave-exam-view-countdown-pulse {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.75;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .workspace-leaf-content[data-type="weave-question-bank-view"] .view-actions .weave-exam-view-countdown.is-critical .weave-exam-view-countdown__value {
+    animation: none;
+  }
+}
+
+/* AI 暂存学习：移动端同样隐藏 Obsidian view-header，与记忆学习全屏体验一致 */
+body.is-mobile .workspace-leaf-content[data-type="weave-card-staging-view"] .view-header,
+body.is-phone .workspace-leaf-content[data-type="weave-card-staging-view"] .view-header {
+  display: none;
+}
+
+/* ==================== 覆盖 Obsidian 默认 view-content padding ==================== */
+/*
+ * 必须用 overflow:clip，禁止 overflow:hidden。
+ * Android 上 Obsidian 已用 --keyboard-height 收缩 .app-container；若 view-content
+ * 再建成可滚动容器，WebView 会为聚焦编辑器再 scrollIntoView 一次，等于又抬高
+ * 约一截键盘高度——官方 MD 是「底层编辑 / 上层工具条+键盘」浮层模型，不会二次挤压。
+ * （与 minimalist-kanban MOBILE.md 同根因。）
+ */
+.workspace-leaf-content[data-type="weave-study-view"] > .view-content,
+.workspace-leaf-content[data-type="weave-question-bank-view"] > .view-content,
+.workspace-leaf-content[data-type="weave-card-staging-view"] > .view-content {
+  position: relative;
+  overflow: clip;
+  height: 100%;
+  padding: 0;
+}
+
+.workspace-leaf-content[data-type="weave-study-view"] > .view-content > .weave-study-view-content {
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  background: var(--weave-surface-background, var(--background-primary));
+}
+
+/* 考试标签页：contentEl 自身带 weave-question-bank-view-content，子树必须吃满高度，否则模态窗样式区塌成空白 */
+.workspace-leaf-content[data-type="weave-question-bank-view"] > .view-content.weave-question-bank-view-content,
+.workspace-leaf-content[data-type="weave-question-bank-view"] > .view-content > .question-bank-study-container {
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+}
+
+/*
+ * 标签页移动端：Obsidian .mobile-navbar 常叠在 leaf 内容之上，
+ * 必须保留组件内 --weave-workspace-bottom-offset，否则底部提交栏会与系统底栏重叠。
+ * 浮层路径仍由 study-session-modal.css 在 mount 上做 padding，内部 overlay 可 bottom:0。
+ */
+
+/*
+ * 键盘编辑期：保留 Obsidian 原生 view-header 可点击。
+ * view-content 必须从 header 下缘开始——若 inset:0 占满 leaf，DetachedLeafEditor
+ * 的 body portal 会按锚点矩形 fixed 到顶栏区域，盖住保存/侧边栏/更多等按钮。
+ */
+body.is-mobile.weave-edit-active .workspace-leaf-content[data-type="weave-study-view"],
+body.is-phone.weave-edit-active .workspace-leaf-content[data-type="weave-study-view"],
+body.is-mobile.weave-edit-active .workspace-leaf-content[data-type="weave-question-bank-view"],
+body.is-phone.weave-edit-active .workspace-leaf-content[data-type="weave-question-bank-view"] {
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+body.is-mobile.weave-edit-active .workspace-leaf-content[data-type="weave-study-view"] > .view-header,
+body.is-phone.weave-edit-active .workspace-leaf-content[data-type="weave-study-view"] > .view-header,
+body.is-mobile.weave-edit-active .workspace-leaf-content[data-type="weave-question-bank-view"] > .view-header,
+body.is-phone.weave-edit-active .workspace-leaf-content[data-type="weave-question-bank-view"] > .view-header {
+  position: relative;
+  flex-shrink: 0;
+  z-index: 1;
+  background-color: var(--background-primary);
+}
+
+body.is-mobile.weave-edit-active .workspace-leaf-content[data-type="weave-study-view"] > .view-content,
+body.is-phone.weave-edit-active .workspace-leaf-content[data-type="weave-study-view"] > .view-content,
+body.is-mobile.weave-edit-active .workspace-leaf-content[data-type="weave-question-bank-view"] > .view-content,
+body.is-phone.weave-edit-active .workspace-leaf-content[data-type="weave-question-bank-view"] > .view-content {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  height: auto;
+  padding: 0;
+  margin: 0;
+  overflow: clip;
+}
+
+/* 嵌入式编辑：去掉标题占位，正文区 flex 顶满；属性区保留（滚动条从其上缘开始） */
+body.is-mobile.weave-edit-active .embedded-editor-host,
+body.is-phone.weave-edit-active .embedded-editor-host {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+body.is-mobile.weave-edit-active .embedded-editor-host > [data-weave-detached-leaf-editor],
+body.is-phone.weave-edit-active .embedded-editor-host > [data-weave-detached-leaf-editor] {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+
+body.is-mobile.weave-edit-active .embedded-editor-host .markdown-source-view,
+body.is-phone.weave-edit-active .embedded-editor-host .markdown-source-view {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  padding-top: 0;
+  margin-top: 0;
+}
+
+body.is-mobile.weave-edit-active .embedded-editor-host .inline-title-wrapper,
+body.is-phone.weave-edit-active .embedded-editor-host .inline-title-wrapper,
+body.is-mobile.weave-edit-active .embedded-editor-host .inline-title,
+body.is-phone.weave-edit-active .embedded-editor-host .inline-title,
+body.is-mobile.weave-edit-active .embedded-editor-host .mod-header,
+body.is-phone.weave-edit-active .embedded-editor-host .mod-header {
+  display: none;
+  height: 0;
+  min-height: 0;
+  max-height: 0;
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+  border: 0;
+}
+
+body.is-mobile.weave-edit-active .embedded-editor-host .cm-editor,
+body.is-phone.weave-edit-active .embedded-editor-host .cm-editor {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+body.is-mobile.weave-edit-active .embedded-editor-host .cm-scroller,
+body.is-phone.weave-edit-active .embedded-editor-host .cm-scroller {
+  flex: 1;
+  min-height: 0;
+}
+
+/* 嵌入式卡片编辑：属性区保留，仅去掉多余顶距（滚动条从其上缘开始属正常） */
+body.is-mobile.weave-edit-active .embedded-editor-host .metadata-container,
+body.is-phone.weave-edit-active .embedded-editor-host .metadata-container {
+  flex-shrink: 0;
+  margin-top: 0;
+  padding-top: 0;
+}
+
+/* ==================== 移动端编辑：学习/刷题 overlay 统一 flex 链 ==================== */
+/* 单一信号源：body.weave-edit-active（见 weave-study-body-classes.ts） */
+
+body.is-mobile.weave-edit-active .study-interface-overlay,
+body.is-phone.weave-edit-active .study-interface-overlay,
+body.is-mobile.weave-edit-active .question-bank-study-interface-overlay,
+body.is-phone.weave-edit-active .question-bank-study-interface-overlay {
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  height: 100%;
+  max-height: none;
+  /* 底层编辑区铺满；勿建滚动壳，否则键盘弹出时会被二次顶走 */
+  overflow: clip;
+}
+
+body.is-mobile.weave-edit-active .study-interface-content,
+body.is-phone.weave-edit-active .study-interface-content,
+body.is-mobile.weave-edit-active .question-bank-study-interface-content,
+body.is-phone.weave-edit-active .question-bank-study-interface-content {
+  height: 100%;
+  flex: 1;
+  min-height: 0;
+  overflow: hidden;
+  transition: none;
+}
+
+body.is-mobile.weave-edit-active .study-content,
+body.is-phone.weave-edit-active .study-content,
+body.is-mobile.weave-edit-active .study-content.editing,
+body.is-phone.weave-edit-active .study-content.editing,
+body.is-mobile.weave-edit-active .main-study-area,
+body.is-phone.weave-edit-active .main-study-area,
+body.is-mobile.weave-edit-active .card-study-container,
+body.is-phone.weave-edit-active .card-study-container,
+body.is-mobile.weave-edit-active .card-container.editing,
+body.is-phone.weave-edit-active .card-container.editing,
+body.is-mobile.weave-edit-active .inline-editor-container,
+body.is-phone.weave-edit-active .inline-editor-container {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  transition: none;
+}
+
+body.is-mobile.weave-edit-active .card-study-container,
+body.is-phone.weave-edit-active .card-study-container,
+body.is-mobile.weave-edit-active .card-container.editing,
+body.is-phone.weave-edit-active .card-container.editing {
+  padding: 0;
+  overflow: clip;
+}
+
+body.is-mobile.weave-edit-active .inline-editor-container,
+body.is-phone.weave-edit-active .inline-editor-container {
+  margin: 0;
+  border: none;
+  border-radius: 0;
+  overflow: clip;
+}
+
+/*
+ * 嵌入编辑器：官方 updateBottomPadding 会写巨大的 inline padding-bottom。
+ * 标签页已在 app-container 内被键盘收缩，这里只保留常规编辑内边距。
+ */
+body.is-mobile.weave-edit-active .embedded-editor-host .cm-content,
+body.is-phone.weave-edit-active .embedded-editor-host .cm-content {
+  padding-bottom: var(--weave-editor-padding-y, 12px) !important;
+}
+
+body.is-mobile.weave-edit-active .study-editor-toolbar,
+body.is-phone.weave-edit-active .study-editor-toolbar {
+  padding: 0.5rem 0.5rem 0;
+}
+
+/* 编辑态由 Obsidian view-header 接管底栏操作；插件 footer 已在组件内条件卸载 */
+body.is-mobile.weave-edit-active .stats-cards,
+body.is-phone.weave-edit-active .stats-cards,
+body.is-mobile.weave-edit-active .mobile-question-stats-bar,
+body.is-phone.weave-edit-active .mobile-question-stats-bar {
+  display: none;
+}
+
+.weave-study-view-content .weave-study-state {
+  width: 100%;
+  height: 100%;
+  min-height: 220px;
+  display: grid;
+  place-items: center;
+  padding: clamp(18px, 3vw, 36px);
+  box-sizing: border-box;
+  background:
+    radial-gradient(
+      120% 120% at 0% 0%,
+      color-mix(in srgb, var(--interactive-accent) 10%, transparent),
+      transparent 52%
+    ),
+    linear-gradient(
+      180deg,
+      color-mix(in srgb, var(--background-primary) 90%, var(--background-secondary) 10%),
+      var(--background-primary)
+    );
+}
+
+.weave-study-state-shell {
+  width: min(560px, 100%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+  padding: clamp(24px, 3vw, 36px);
+  border-radius: 20px;
+  border: 1px solid color-mix(in srgb, var(--background-modifier-border) 76%, var(--interactive-accent) 24%);
+  background:
+    radial-gradient(
+      135% 135% at 18% 10%,
+      color-mix(in srgb, var(--interactive-accent) 12%, transparent),
+      transparent 56%
+    ),
+    linear-gradient(
+      145deg,
+      color-mix(in srgb, var(--background-primary) 92%, var(--background-secondary) 8%),
+      color-mix(in srgb, var(--background-secondary) 86%, var(--background-primary) 14%)
+    );
+  box-shadow:
+    0 18px 40px rgba(0, 0, 0, 0.16),
+    inset 0 1px 0 rgba(255, 255, 255, 0.05);
+  text-align: center;
+}
+
+.weave-study-state-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 12px;
+  border-radius: 999px;
+  border: 1px solid var(--background-modifier-border);
+  background: color-mix(in srgb, var(--background-secondary) 84%, transparent);
+  color: var(--text-muted);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+}
+
+.weave-study-state-badge-icon {
+  width: 14px;
+  height: 14px;
+  color: var(--interactive-accent);
+}
+
+.weave-study-state-badge-icon svg,
+.weave-study-state-icon svg {
+  width: 100%;
+  height: 100%;
+}
+
+.weave-study-state-spinner {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  border: 3px solid color-mix(in srgb, var(--interactive-accent) 18%, var(--background-modifier-border));
+  border-top-color: var(--interactive-accent);
+  animation: weave-study-state-spin 0.95s linear infinite;
+}
+
+.weave-study-state-icon {
+  width: 58px;
+  height: 58px;
+  display: grid;
+  place-items: center;
+  padding: 14px;
+  border-radius: 18px;
+  color: var(--interactive-accent);
+  background: color-mix(in srgb, var(--interactive-accent) 12%, transparent);
+  border: 1px solid color-mix(in srgb, var(--interactive-accent) 20%, var(--background-modifier-border));
+}
+
+.weave-study-state-copy {
+  width: min(46ch, 100%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+}
+
+.weave-study-state-copy--restore {
+  width: min(50ch, 100%);
+}
+
+.weave-study-state-title {
+  margin: 0;
+  font-size: clamp(20px, 1.8vw, 28px);
+  line-height: 1.25;
+  font-weight: 700;
+  color: var(--text-normal);
+}
+
+.weave-study-state-text {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.7;
+  color: var(--text-muted);
+}
+
+.weave-study-state-meta {
+  max-width: 100%;
+  padding: 6px 12px;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--background-secondary) 70%, transparent);
+  color: var(--text-faint);
+  font-size: 12px;
+  line-height: 1.4;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.weave-study-state-actions {
+  width: 100%;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px;
+  margin-top: 4px;
+}
+
+.weave-study-state-button {
+  min-width: 148px;
+  padding: 10px 18px;
+}
+
+.weave-study-view-error .weave-study-state-shell {
+  border-color: color-mix(in srgb, var(--text-error, var(--interactive-accent)) 35%, var(--background-modifier-border));
+}
+
+.weave-study-view-error .weave-study-state-icon {
+  color: var(--text-error, var(--interactive-accent));
+  background: color-mix(in srgb, var(--text-error, var(--interactive-accent)) 12%, transparent);
+  border-color: color-mix(in srgb, var(--text-error, var(--interactive-accent)) 24%, var(--background-modifier-border));
+}
+
+@keyframes weave-study-state-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@media (max-width: 768px) {
+  .weave-study-view-content .weave-study-state {
+    padding: 16px;
+  }
+
+  .weave-study-state-shell {
+    gap: 12px;
+    padding: 22px 18px;
+    border-radius: 16px;
+  }
+
+  .weave-study-state-title {
+    font-size: 18px;
+  }
+
+  .weave-study-state-actions {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .weave-study-state-button {
+    width: 100%;
+    min-width: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .weave-study-state-spinner {
+    animation: none;
+  }
+}
+
+/* Weave 主界面同样接管 view-content，避免移动端键盘弹出时出现空白区。 */
+.workspace-leaf-content[data-type="weave-view"] > .view-content {
+  position: relative;
+  overflow: hidden;
+  height: 100%;
+  min-height: 0;
+  padding: 0;
+}
+
+/* 主编辑区与侧栏：宿主透明，纸面/木纹由主题或 Obsidian 侧栏底色提供 */
+.workspace-leaf-content[data-type="weave-view"] > .view-content[data-weave-surface-context="main"],
+.workspace-leaf-content[data-type="weave-view"] > .view-content[data-weave-surface-context="sidebar"] {
+  background: transparent;
+  background-image: none;
+}

@@ -1,0 +1,116 @@
+/**
+ * Weave 统一侧边颜色条
+ * 与设置界面「基础设置」等标题规范一致，供设置页、模态窗及全插件复用。
+ *
+ * 规格：宽 4px · 高 1em（与标题字号一致）· 圆角 2px · 左内边距 16px · 垂直居中
+ */
+
+.weave-with-accent-bar {
+  position: relative;
+  padding-left: 16px;
+}
+
+.weave-with-accent-bar::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 4px;
+  height: 1em;
+  border-radius: 2px;
+}
+
+.weave-accent-purple::before {
+  background: linear-gradient(135deg, rgba(168, 85, 247, 0.8), rgba(147, 51, 234, 0.6));
+}
+
+.weave-accent-pink::before {
+  background: linear-gradient(135deg, rgba(236, 72, 153, 0.8), rgba(219, 39, 119, 0.6));
+}
+
+.weave-accent-blue::before {
+  background: linear-gradient(135deg, rgba(59, 130, 246, 0.8), rgba(37, 99, 235, 0.6));
+}
+
+.weave-accent-cyan::before {
+  background: linear-gradient(135deg, rgba(6, 182, 212, 0.8), rgba(14, 165, 233, 0.6));
+}
+
+.weave-accent-green::before {
+  background: linear-gradient(135deg, rgba(34, 197, 94, 0.8), rgba(22, 163, 74, 0.6));
+}
+
+.weave-accent-orange::before {
+  background: linear-gradient(135deg, rgba(249, 115, 22, 0.8), rgba(234, 88, 12, 0.6));
+}
+
+.weave-accent-yellow::before {
+  background: linear-gradient(135deg, rgba(234, 179, 8, 0.8), rgba(202, 138, 4, 0.6));
+}
+
+.weave-accent-red::before {
+  background: linear-gradient(135deg, rgba(239, 68, 68, 0.8), rgba(220, 38, 38, 0.6));
+}
+
+/**
+ * 动态色：供看板列等「每列颜色不同」的场景。
+ * 颜色来自继承的 --group-color / --weave-accent-bar-color，几何仍与固定色条一致。
+ */
+.weave-accent-dynamic::before {
+  background: linear-gradient(
+    135deg,
+    color-mix(
+      in srgb,
+      var(--weave-accent-bar-color, var(--group-color, var(--interactive-accent))) 80%,
+      transparent
+    ),
+    color-mix(
+      in srgb,
+      var(--weave-accent-bar-color, var(--group-color, var(--interactive-accent))) 55%,
+      transparent
+    )
+  );
+}
+
+.weave-with-accent-bar.mobile {
+  padding-left: 12px;
+}
+
+/**
+ * 通高分隔轨：用于「左侧时间 / 右侧内容」一类布局。
+ * 色条仍走统一 ::before 渐变；轨道本身拉满交叉轴高度，避免局限在左上角 1em。
+ */
+.weave-with-accent-bar.weave-accent-bar-rail {
+  display: block;
+  box-sizing: border-box;
+  width: 4px;
+  min-width: 4px;
+  padding-left: 0;
+  align-self: stretch;
+  position: relative;
+  pointer-events: none;
+}
+
+.weave-with-accent-bar.weave-accent-bar-rail::before {
+  top: 0;
+  bottom: 0;
+  transform: none;
+  width: 4px;
+  height: auto;
+  border-radius: 2px;
+}
+
+/* 标题行：文字标题 + 右侧操作（避免 flex 标题行拉高颜色条） */
+.weave-section-header-row {
+  display: flex;
+  align-items: center;
+  gap: var(--size-4-2, 0.5rem);
+  margin-bottom: var(--size-4-4, 1rem);
+}
+
+.weave-section-header-row > .weave-with-accent-bar {
+  flex: 1;
+  min-width: 0;
+  margin-bottom: 0;
+}

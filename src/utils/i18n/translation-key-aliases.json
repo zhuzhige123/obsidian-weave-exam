@@ -1,0 +1,55 @@
+{
+  "translationKeyAliases": {
+    "study.view.title": "study.title",
+    "toolbar.aiAssistant": "navigation.aiAssistant",
+    "toolbar.newCard": "ui.newCard",
+    "ui.confirmDelete": "common.confirmDelete",
+    "weave.mobileOpenMenu": "views.weave.mobileOpenMenu"
+  },
+  "translationAliasSuffixes": [
+    [
+      "Label",
+      "label"
+    ],
+    [
+      "Desc",
+      "description"
+    ],
+    [
+      "Description",
+      "description"
+    ],
+    [
+      "Placeholder",
+      "placeholder"
+    ],
+    [
+      "Title",
+      "title"
+    ],
+    [
+      "Button",
+      "button"
+    ],
+    [
+      "Help",
+      "help"
+    ],
+    [
+      "Error",
+      "error"
+    ],
+    [
+      "Success",
+      "success"
+    ],
+    [
+      "Warning",
+      "warning"
+    ],
+    [
+      "Info",
+      "info"
+    ]
+  ]
+}

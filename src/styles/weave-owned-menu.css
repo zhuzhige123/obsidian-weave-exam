@@ -1,0 +1,15 @@
+/* Weave 打开的 Obsidian Menu：仅标记 weave-owned-menu，禁止污染裸 .menu */
+
+body > .menu.weave-owned-menu {
+	/* 与 NativeFloatingUiElevator / weave-owned-menu.ts 一致；须盖过手机 AI 配置壳(~10000) */
+	z-index: calc(var(--weave-z-top, 10000) + 20);
+}
+
+/* compact：只缩小字号，不要压低 z-index（曾用 modal+10 会被 AI 配置层盖住） */
+body > .menu.weave-owned-menu--compact {
+	font-size: var(--font-ui-small, 13px);
+}
+
+body > .menu.weave-owned-menu--compact .menu-item {
+	font-size: var(--font-ui-small, 13px);
+}

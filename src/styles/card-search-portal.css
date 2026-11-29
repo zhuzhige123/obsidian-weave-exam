@@ -1,0 +1,63 @@
+/**
+ * 卡片管理搜索：
+ * 1) 宿主 input 默认描边会穿透 Svelte scoped，需全局压掉内层边框（避免框中框）
+ * 2) FloatingMenu portal 到 body 时，外层壳透明，内层必须有全局实底
+ */
+
+.weave-app .card-search-container .search-input-wrapper > input.search-input,
+.weave-app .card-search-container .search-input-wrapper > input.search-input:hover,
+.weave-app .card-search-container .search-input-wrapper > input.search-input:focus,
+.weave-app .card-search-container .search-input-wrapper > input.search-input:focus-visible {
+  border: none !important;
+  border-width: 0 !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+  background-color: transparent !important;
+  box-shadow: none !important;
+  outline: none !important;
+  -webkit-appearance: none;
+  appearance: none;
+}
+
+body > .weave-floating-menu.card-search-floating-menu {
+  min-width: 0;
+  max-width: none;
+  padding: 0;
+  border: none;
+  background: transparent;
+  box-shadow: none;
+  backdrop-filter: none;
+  overflow: visible;
+  animation: none;
+  z-index: var(--weave-z-dropdown, 1600);
+}
+
+body > .weave-floating-menu.card-search-floating-menu .weave-card-search-dropdown-panel {
+  background-color: var(--background-primary);
+  border: 1px solid var(--background-modifier-border);
+  border-radius: var(--radius-m, 8px);
+  box-shadow: var(--shadow-l, 0 8px 24px rgba(0, 0, 0, 0.16));
+  max-width: calc(100vw - 16px);
+  max-height: min(360px, calc(100vh - 16px));
+  overflow-x: hidden;
+  overflow-y: auto;
+  isolation: isolate;
+  animation: weave-card-search-dropdown-in 0.15s ease;
+}
+
+body > .weave-floating-menu.card-search-floating-menu .weave-card-search-dropdown-panel.search-suggestion-panel {
+  border-radius: var(--radius-l, 16px);
+  max-height: min(420px, calc(100vh - 16px));
+  padding: 6px 0;
+}
+
+@keyframes weave-card-search-dropdown-in {
+  from {
+    opacity: 0;
+    transform: translateY(-4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}

@@ -1,0 +1,81 @@
+/**
+ * 记忆学习浮层宿主（Svelte，非 Obsidian Modal）
+ * overlay = 全屏浮层；modal = 居中可拖动窗口（见 StudySessionModalHost.svelte）
+ */
+
+.weave-study-session-modal-mount {
+	position: fixed;
+	inset: 0;
+	z-index: var(--weave-z-modal, 1050);
+	pointer-events: none;
+}
+
+.weave-study-session-modal-mount > .weave-study-session-modal-root {
+	pointer-events: auto;
+}
+
+.weave-study-session-modal-root--window.weave-study-session-modal-root--pinned {
+	pointer-events: none;
+	background: transparent;
+	backdrop-filter: none;
+}
+
+.weave-study-session-modal-root--window.weave-study-session-modal-root--pinned
+	> .weave-study-session-modal-shell {
+	pointer-events: auto;
+}
+
+/* 与标签页学习一致：抬高 body 级菜单/建议层，避免被学习遮罩挡住 */
+body.weave-study-session-modal-active > .menu,
+body.weave-study-session-modal-active > .suggestion-container,
+body.weave-study-session-modal-active > .popover {
+	z-index: calc(var(--weave-z-modal, 1050) + 40);
+}
+
+/*
+ * 移动端全屏浮层：
+ * 1) 挂载层用 padding 避开状态栏/底栏（JS 会写入实测值与 --weave-overlay-safe-*）
+ * 2) 浮层根必须用 absolute 填满挂载层「内容盒」——fixed + inset:0 会贴视口，父级 padding 无效
+ */
+body.is-mobile .weave-study-session-modal-mount--overlay,
+body.is-phone .weave-study-session-modal-mount--overlay {
+	inset: 0;
+	box-sizing: border-box;
+	background: var(--background-primary);
+	/*
+	 * 官方 .mobile-toolbar 挂在 appContainer，z-index 仅为 --layer-menu。
+	 * 本浮层 z-index 远高于它：若背景画满 inset:0，工具条即使 show 了也被盖住。
+	 * padding 让出键盘+工具条高度，background-clip:content-box 让 padding 区透出官方工具条。
+	 * mount 本身 pointer-events:none，透出区域可点到工具条。
+	 */
+	padding-top: max(var(--weave-overlay-safe-top, 0px), env(safe-area-inset-top, 0px));
+	padding-bottom: max(
+		var(--weave-overlay-safe-bottom, 0px),
+		var(--weave-workspace-bottom-offset, var(--weave-modal-bottom, 0px)),
+		env(safe-area-inset-bottom, 0px),
+		calc(var(--keyboard-height, 0px) + var(--mobile-toolbar-height, 0px))
+	);
+	padding-left: env(safe-area-inset-left, 0px);
+	padding-right: env(safe-area-inset-right, 0px);
+	background-clip: content-box;
+}
+
+body.is-mobile .weave-study-session-modal-mount--overlay > .weave-study-session-modal-root--overlay,
+body.is-phone .weave-study-session-modal-mount--overlay > .weave-study-session-modal-root--overlay {
+	position: absolute;
+	inset: 0;
+	width: 100%;
+	height: 100%;
+	min-height: 0;
+}
+
+/* 浮层宿主已做安全区避让，内部考试 overlay 勿再叠一层 bottom inset */
+body.is-mobile
+	.weave-study-session-modal-root
+	.question-bank-study-interface-overlay.weave-exam-mobile-layout,
+body.is-phone
+	.weave-study-session-modal-root
+	.question-bank-study-interface-overlay.weave-exam-mobile-layout {
+	top: 0;
+	bottom: 0;
+}
