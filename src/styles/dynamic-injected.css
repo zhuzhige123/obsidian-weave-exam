@@ -499,37 +499,6 @@ body.is-mobile .weave-mobile-safe-overlay {
   overflow-y: auto;
 }
 
-body.is-mobile .resizable-modal-overlay {
-  overflow: hidden;
-  /* 不依赖组件内 .is-mobile 类：首帧/门户挂载前也禁止深色遮罩 */
-  background: transparent !important;
-  backdrop-filter: none !important;
-  -webkit-backdrop-filter: none !important;
-  /* 与屏幕边缘留白，形成真正的卡片式模态窗 */
-  padding: 12px !important;
-  box-sizing: border-box !important;
-}
-
-body.is-phone .resizable-modal-overlay {
-  background: transparent !important;
-  backdrop-filter: none !important;
-  -webkit-backdrop-filter: none !important;
-  padding: 12px !important;
-  box-sizing: border-box !important;
-}
-
-body.is-mobile .resizable-modal-overlay > .resizable-modal.is-mobile {
-  width: 100% !important;
-  max-width: 100% !important;
-  height: 100% !important;
-  max-height: 100% !important;
-  margin: 0 !important;
-  border-radius: 12px !important;
-  border: 1px solid var(--background-modifier-border) !important;
-  box-shadow: 0 8px 28px rgba(0, 0, 0, 0.22) !important;
-  box-sizing: border-box !important;
-}
-
 body.is-mobile .weave-modal,
 body.is-mobile .receipt-modal .modal-content,
 body.is-mobile .ai-config-layer .ai-config-popover.is-mobile-shell,
@@ -851,29 +820,33 @@ body.is-mobile .receipt-modal .printer-container {
   z-index: var(--weave-suggest-popover-z, calc(var(--z-index-modal, 400) + 10));
 }
 
-.modal-container.weave-suggest-modal-container--overlayless,
-.modal-container.weave-suggest-modal-container--overlayless.mod-dim {
+/*
+ * Suggest 锚定弹层：JS（hideWeaveSuggestModalOverlay）已去 mod-dim 并写透明行内样式。
+ * CSS 仅作同特异性兜底，避免 !important 对抗宿主。
+ */
+body .modal-container.weave-suggest-modal-container--overlayless,
+body .modal-container.weave-suggest-modal-container--overlayless.mod-dim {
   pointer-events: none;
-  background: transparent !important;
-  backdrop-filter: none !important;
-  -webkit-backdrop-filter: none !important;
-  box-shadow: none !important;
+  background: transparent;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+  box-shadow: none;
 }
 
-.modal-container.weave-suggest-modal-container--overlayless .modal,
-.modal-container.weave-suggest-modal-container--overlayless .prompt {
+body .modal-container.weave-suggest-modal-container--overlayless .modal,
+body .modal-container.weave-suggest-modal-container--overlayless .prompt {
   pointer-events: auto;
 }
 
-.modal-container.weave-suggest-modal-container--overlayless > .modal-bg,
-.modal-bg.weave-suggest-modal-bg--hidden {
-  display: none !important;
-  opacity: 0 !important;
-  visibility: hidden !important;
-  pointer-events: none !important;
-  background: transparent !important;
-  backdrop-filter: none !important;
-  -webkit-backdrop-filter: none !important;
+body .modal-container.weave-suggest-modal-container--overlayless > .modal-bg,
+body .modal-bg.weave-suggest-modal-bg--hidden {
+  display: none;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  background: transparent;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
 }
 
 .modal.weave-suggest-modal--anchored,

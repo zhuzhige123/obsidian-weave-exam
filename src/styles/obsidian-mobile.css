@@ -700,46 +700,9 @@ body.is-tablet .weave-app .study-btn {
  */
 
 /*
- * 设置「界面可见性 → 显示悬浮新建按钮」关闭时：隐藏常驻实例，不 unmount。
- * Svelte 5 在设置页事件回调里反复 mount/unmount 不可靠（effects/onMount 需 flushSync）。
+ * Exam 不挂载「新建卡片」全局悬浮钮；主插件残留选择器已移除。
+ * 学习会话标记仍由 body.weave-study-active 承担（见 weave-study-body-classes.ts）。
  */
-.weave-floating-button-container.weave-floating-button-hidden {
-  display: none !important;
-  pointer-events: none !important;
-  visibility: hidden !important;
-}
-
-/*
- * 学习/考试会话期间隐藏全局「新建卡片」悬浮钮。
- * 该钮 z-index 为 --weave-z-top(10000)，高于考试浮层(--weave-z-modal≈1050)，
- * 不隐藏会盖住题干/选项并抢走触控。
- *
- * 主路径：body.weave-study-active（JS 引用计数）。
- * 兜底：当前活跃 leaf 已是学习/考试标签页时也隐藏——防止 remount 间隙或
- * isWeaveMobileDevice 漏判导致标记未挂上时整页点不动。
- */
-body.weave-study-active .weave-floating-button-container,
-body.weave-study-active .floating-create-card-button,
-body.is-mobile:has(.workspace-leaf.mod-active > .workspace-leaf-content[data-type="weave-study-view"])
-  .weave-floating-button-container,
-body.is-mobile:has(.workspace-leaf.mod-active > .workspace-leaf-content[data-type="weave-study-view"])
-  .floating-create-card-button,
-body.is-mobile:has(.workspace-leaf.mod-active > .workspace-leaf-content[data-type="weave-question-bank-view"])
-  .weave-floating-button-container,
-body.is-mobile:has(.workspace-leaf.mod-active > .workspace-leaf-content[data-type="weave-question-bank-view"])
-  .floating-create-card-button,
-body.is-phone:has(.workspace-leaf.mod-active > .workspace-leaf-content[data-type="weave-study-view"])
-  .weave-floating-button-container,
-body.is-phone:has(.workspace-leaf.mod-active > .workspace-leaf-content[data-type="weave-study-view"])
-  .floating-create-card-button,
-body.is-phone:has(.workspace-leaf.mod-active > .workspace-leaf-content[data-type="weave-question-bank-view"])
-  .weave-floating-button-container,
-body.is-phone:has(.workspace-leaf.mod-active > .workspace-leaf-content[data-type="weave-question-bank-view"])
-  .floating-create-card-button {
-  display: none !important;
-  pointer-events: none !important;
-  visibility: hidden !important;
-}
 
 body.is-mobile.weave-study-active .workspace-leaf-content[data-type="weave-study-view"],
 body.is-mobile.weave-study-active .workspace-leaf-content[data-type="weave-question-bank-view"],

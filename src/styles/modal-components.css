@@ -1465,8 +1465,7 @@ body.theme-dark .weave-deck-edit-btn-primary:hover {
   grid-template-columns: auto minmax(0, 1fr) auto;
   grid-template-areas: "index main meta";
   align-items: center;
-  column-gap: var(--size-4-2, 0.75rem);
-  row-gap: 0;
+  gap: 0 var(--size-4-2, 0.75rem);
   padding: var(--size-4-2, 0.75rem) var(--size-4-3, 1rem);
   border-radius: var(--radius-m);
   background: var(--background-primary);

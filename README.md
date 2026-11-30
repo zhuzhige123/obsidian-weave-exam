@@ -1,71 +1,65 @@
 # Weave Exam
 
-[中文](#简介) · [English](README.en.md)
+**Languages:** [English](#weave-exam) · [简体中文](#中文说明) · [繁體中文](README.zh-TW.md) · [Español](README.es.md) · [Français](README.fr.md) · [Deutsch](README.de.md) · [日本語](README.ja.md) · [한국어](README.ko.md) · [Русский](README.ru.md) · [العربية](README.ar.md)
 
-## 简介
+Standalone Obsidian plugin for **Markdown-native exams** (document quiz).  
+**Split from the Weave series main plugin Weave Review**; now a separate **premium** plugin that **requires unlock** before use.
 
-**Weave Exam** 是一款面向 Obsidian 的独立考试 / 测验插件（Markdown 文档测验）。
+Plugin id: `weave-exam`
 
-它从 Weave 系列主插件 **Weave Review** 拆分而来，用于解析笔记、练习测验，并把掌握度统计写回知识库。本插件可单独安装；需要记忆牌组与调度时，再按需组合 Weave Review。
-
-插件 id：`weave-exam`
-
----
-
-## 能做什么
-
-- 解析当前笔记或选区并开始测验
-- 在笔记中保留掌握度统计（`<!-- weave-test-stats: ... -->`）
-- 管理 Markdown 考试来源（文件夹 / 文件），并从卡片管理启动考试
-- 将旧版 Weave `.qbank` 迁移为多题 Markdown 笔记
-
-记忆卡片仍由 **Weave Review** 负责；Exam 不维护独立卡片库。
+Install folder (Obsidian-normal): `main.js`, `manifest.json`, `styles.css`, `data.json`.  
+Local UI / session / quiz index state lives in `data.json` — no `state/` or `cache/` subfolders.
 
 ---
 
-## 高级解锁
+## What it does
 
-拆分后，**整个 Exam 插件为高级能力**：设置页可打开以便激活；学习 / 测验 / 迁移等入口在解锁前锁定。
+- Parse the current note or selection and start a quiz
+- Keep mastery stats in the note (`<!-- weave-test-stats: ... -->`)
+- Manage Markdown exam sources (folders / files) and start exams from card management
+- Migrate legacy Weave `.qbank` files into multi-question Markdown notes
 
-可通过以下方式解锁：
-
-1. **全家桶激活码**（`weave-premium`）
-2. 已安装并激活带全家桶权益的 **Weave Review** 的**继承授权**（默认开启，可在设置中关闭）
-
-仅阅读器码 **不能** 解锁 Exam。
-
-在 **设置 → Weave Exam** 中激活，或从锁定功能的激活门打开。  
-购买：[obsidian-weave.xyz/#pricing](https://obsidian-weave.xyz/#pricing)
+Memory cards still belong to **Weave Review**. Exam does not own a separate card database.
 
 ---
 
-## 安装
+## Premium unlock
 
-### 从 Release 安装
+**The whole Exam plugin is a premium capability** after the split. Settings remain open so you can activate; learning / quiz / migration / Official API study entry points are locked until unlocked.
 
-1. 打开 [Releases](https://github.com/zhuzhige123/obsidian-weave-exam/releases)，下载最新版本附件
-2. 在知识库中创建目录：
-   ```text
-   .obsidian/plugins/weave-exam/
-   ```
-3. 将同一次 Release 中的 `main.js`、`manifest.json`、`styles.css` 放入该目录
-4. 在 **设置 → 社区插件** 中启用 **Weave Exam**
+You can unlock with:
 
-推荐搭配：**Weave Review**（调度、牌组、Official API 桥接）。
+1. **Suite activation code** (`weave-premium` / 全家桶)
+2. **Inherited license** from an installed and activated **Weave Review** that has suite entitlement (default on; can be turned off in settings)
 
----
+Reader-only codes do **not** unlock Exam.
 
-## 隐私
-
-激活可能联系许可证服务。详见插件设置与官网系列隐私说明。
+Activate in **Settings → Weave Exam**, or from the activation gate when you open a locked feature.  
+Purchase: [obsidian-weave.xyz/#pricing](https://obsidian-weave.xyz/#pricing)
 
 ---
 
-## 开发
+## Install
 
-```bash
-npm install
-npm run build
-```
+Community Plugins / BRAT / local `main.js` + `manifest.json` + `styles.css`, same as other Weave series plugins.
 
-产物在 `dist/`：`main.js`、`manifest.json`、`styles.css`。
+Recommended companion: **Weave Review** (scheduling, decks, Official API bridges).
+
+---
+
+## Privacy
+
+Activation may contact the license service. See plugin settings and series privacy notes on the website.
+
+---
+
+## 中文说明
+
+Weave Exam **从 Weave 插件系列主插件 Weave Review 拆分而来**，是独立的高级插件，用于 Markdown 文档测验 / 考试。
+
+- **整体需解锁后使用**（设置页可打开以完成激活）
+- 仅 **全家桶激活码** 可解锁（阅读器码无效）
+- 若已安装并激活带全家桶权益的 **Weave Review**，默认**自动继承**其授权
+- 记忆卡片仍由 Weave Review 负责；本插件不维护独立卡片库
+
+购买与条款见官网定价页：[obsidian-weave.xyz/#pricing](https://obsidian-weave.xyz/#pricing)

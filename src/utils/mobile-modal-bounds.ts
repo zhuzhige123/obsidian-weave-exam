@@ -21,13 +21,6 @@ export interface WorkspaceBounds {
 
 type Edge = "top" | "bottom";
 
-type MobileBoundsWindow = Window &
-	typeof window & {
-		__weaveMobileBoundsInjected?: boolean;
-		__weaveMobileBoundsCleanup?: (() => void) | null;
-		__weaveMobileModalAdaptationCleanup?: (() => void) | null;
-	};
-
 const TOP_SELECTORS = [
 	".mobile-navbar",
 	".workspace-tab-header-container",
@@ -506,11 +499,10 @@ export function injectMobileBoundsCSSVariables(): void {
 		return;
 	}
 
-	const mobileWindow = window as MobileBoundsWindow;
-	if (mobileWindow.__weaveMobileBoundsInjected) {
+	if (window.__weaveMobileBoundsInjected) {
 		return;
 	}
-	mobileWindow.__weaveMobileBoundsInjected = true;
+	window.__weaveMobileBoundsInjected = true;
 
 	const timeouts: number[] = [];
 	let animationFrameId = 0;
@@ -608,7 +600,7 @@ export function injectMobileBoundsCSSVariables(): void {
 	timeouts.push(window.setTimeout(scheduleUpdate, 500));
 	timeouts.push(window.setTimeout(scheduleUpdate, 1500));
 
-	mobileWindow.__weaveMobileBoundsCleanup = () => {
+	window.__weaveMobileBoundsCleanup = () => {
 		try {
 			window.removeEventListener("resize", scheduleUpdate);
 			window.removeEventListener("orientationchange", scheduleUpdate);
@@ -644,20 +636,19 @@ export function injectMobileBoundsCSSVariables(): void {
 		} catch { /* no-op */ }
 
 		try {
-			mobileWindow.__weaveMobileBoundsInjected = undefined;
-			mobileWindow.__weaveMobileBoundsCleanup = undefined;
+			window.__weaveMobileBoundsInjected = undefined;
+			window.__weaveMobileBoundsCleanup = undefined;
 		} catch {
-			mobileWindow.__weaveMobileBoundsInjected = false;
-			mobileWindow.__weaveMobileBoundsCleanup = null;
+			window.__weaveMobileBoundsInjected = false;
+			window.__weaveMobileBoundsCleanup = null;
 		}
 	};
 }
 
 export function destroyMobileModalAdaptation(): void {
-	const mobileWindow = window as MobileBoundsWindow;
 	try {
-		if (typeof mobileWindow.__weaveMobileBoundsCleanup === "function") {
-			mobileWindow.__weaveMobileBoundsCleanup();
+		if (typeof window.__weaveMobileBoundsCleanup === "function") {
+			window.__weaveMobileBoundsCleanup();
 		}
 	} catch { /* no-op */ }
 
@@ -671,9 +662,9 @@ export function destroyMobileModalAdaptation(): void {
 	cachedSafeAreaInsets = null;
 
 	try {
-		mobileWindow.__weaveMobileModalAdaptationCleanup = undefined;
+		window.__weaveMobileModalAdaptationCleanup = undefined;
 	} catch {
-		mobileWindow.__weaveMobileModalAdaptationCleanup = null;
+		window.__weaveMobileModalAdaptationCleanup = null;
 	}
 }
 
@@ -709,6 +700,5 @@ export function initMobileModalAdaptation(): void {
 	injectMobileBoundsCSSVariables();
 	injectGlobalModalStyles();
 
-	const mobileWindow = window as MobileBoundsWindow;
-	mobileWindow.__weaveMobileModalAdaptationCleanup = destroyMobileModalAdaptation;
+	window.__weaveMobileModalAdaptationCleanup = destroyMobileModalAdaptation;
 }

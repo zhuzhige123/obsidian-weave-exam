@@ -12,6 +12,7 @@
   } from "../../services/premium/PremiumFeatureGuard";
   import EnhancedActivationForm from "../settings/components/EnhancedActivationForm.svelte";
   import LicensePurchaseLink from "../settings/components/LicensePurchaseLink.svelte";
+  import { openLicensePurchaseCommunityPromoModal } from "../../modals/LicensePurchaseCommunityPromoModal";
   import { portalToBody } from "../../utils/dom-portal";
   import { injectMobileBoundsCSSVariables } from "../../utils/mobile-modal-bounds";
   import { i18n, tr } from "../../utils/i18n";
@@ -248,6 +249,7 @@
   }
 
   $effect(() => {
+    const body = activeDocument?.body ?? null;
     if (!visible) {
       panel = "activate";
       compareReturnPanel = "activate";
@@ -255,14 +257,19 @@
       thanksCodeTail = "";
       thanksNickname = "";
       thanksMaskedCode = "";
+      body?.classList.remove("weave-activation-prompt-open");
       return;
     }
+    body?.classList.add("weave-activation-prompt-open");
     if (Platform.isMobile) {
       injectMobileBoundsCSSVariables();
     }
     queueMicrotask(() => {
       focusPrompt();
     });
+    return () => {
+      body?.classList.remove("weave-activation-prompt-open");
+    };
   });
 
   $effect(() => {
@@ -347,6 +354,16 @@
             onclick={() => openCompareFrom("activate")}
           >
             {resolveTranslation("ir.premium.activationPrompt.gate.featureCompare", "功能对比")}
+          </button>
+          <button
+            type="button"
+            class="weave-license-gate__btn weave-license-gate__btn--ghost"
+            onclick={() => openLicensePurchaseCommunityPromoModal(app)}
+          >
+            {resolveTranslation(
+              "ir.premium.activationPrompt.gate.shareRedeem",
+              "分享兑换激活码"
+            )}
           </button>
           <LicensePurchaseLink
             {app}

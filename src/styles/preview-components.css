@@ -96,17 +96,16 @@
 }
 
 /*
- * 记忆学习界面：隐藏「问题 / 答案 / 选项 / 题干 / 解析」等内容分区标签。
- * 使用 display:none，标题容器一并隐藏，避免仍占用 margin/padding 空间。
- * 错误态 field-label 保留，便于排障。
- * 注：问答题「答案」标题另由 BasicQACard/ClozeCard 行内 display 控制（显示答案时会清除行内 none），
- * 因此这里用 !important 作为 CSS 兜底，并与组件内 showSectionLabels 逻辑双保险。
+ * 分区标签由组件 `{#if showSectionLabels}` 控制渲染；
+ * 此处仅兜底隐藏仍挂在 DOM 上的标题节点（无行内 style，不需要 !important）。
  */
+.question-area.weave-hide-study-section-labels .section-title,
+.question-area.weave-hide-study-section-labels .field-container:not(.error-field) > .field-label,
 .weave-preview-container.weave-hide-study-section-labels .weave-qa-question-title,
 .weave-preview-container.weave-hide-study-section-labels .weave-qa-answer-title,
 .weave-preview-container.weave-hide-study-section-labels .section-title,
 .weave-preview-container.weave-hide-study-section-labels .field-container:not(.error-field) > .field-label {
-  display: none !important;
+  display: none;
 }
 
 .weave-qa-question-content,

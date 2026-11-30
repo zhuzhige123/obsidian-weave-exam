@@ -85,28 +85,10 @@ function appendEl<K extends keyof HTMLElementTagNameMap>(
 	options?: DomElementInfo
 ): HTMLElementTagNameMap[K] {
 	const host = parent as DomCreatable;
-	if (typeof host.createEl === "function") {
-		return host.createEl(tag, options);
+	if (typeof host.createEl !== "function") {
+		throw new Error("Obsidian createEl is required for fingertip marker DOM");
 	}
-
-	const el = parent.ownerDocument.createElement(tag);
-	if (options?.cls) {
-		el.className = Array.isArray(options.cls) ? options.cls.join(" ") : options.cls;
-	}
-	if (options?.text != null) {
-		el.textContent = options.text;
-	}
-	if (options?.title) {
-		el.title = options.title;
-	}
-	if (options?.attr) {
-		for (const [key, value] of Object.entries(options.attr)) {
-			if (value == null) continue;
-			el.setAttribute(key, String(value));
-		}
-	}
-	parent.appendChild(el);
-	return el;
+	return host.createEl(tag, options);
 }
 
 function appendDiv(parent: HTMLElement, options?: DomElementInfo): HTMLDivElement {

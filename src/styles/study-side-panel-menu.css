@@ -250,12 +250,9 @@ body.theme-light .weave-floating-menu.weave-study-side-panel-menu .time-input {
   transform: translateY(-1px);
 }
 
-/* 移动端：侧栏浮窗改为视口居中，避免锚点缺失或窄屏错位 */
+/* 移动端：侧栏浮窗宽度约束（居中由 FloatingMenu 定位完成，避免 !important 盖行内 top/left） */
 body.is-mobile .weave-floating-menu.weave-study-side-panel-menu,
 body.is-phone .weave-floating-menu.weave-study-side-panel-menu {
-  top: 50% !important;
-  left: 50% !important;
-  transform: translate(-50%, -50%) !important;
   width: min(92vw, 340px);
   max-width: 92vw;
   min-width: 0;

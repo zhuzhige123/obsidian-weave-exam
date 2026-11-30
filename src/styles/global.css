@@ -31,16 +31,6 @@
 @import './card-types.css';              /* 预览容器 .weave-card--* 题型修饰（PreviewContainer 使用） */
 @import './weave-mobile-modal-chrome.css'; /* 移动端模态窗/浮层底栏避让 Obsidian 底栏 */
 
-/*
- * 悬浮新建按钮设置开关显隐（挂在 body 上，故放在 .weave-app 外）。
- * 与 main.ts 内联样式双保险；obsidian-mobile.css 中同名规则若未进包也不影响。
- */
-.weave-floating-button-container.weave-floating-button-hidden {
-	display: none !important;
-	pointer-events: none !important;
-	visibility: hidden !important;
-}
-
 /* 在插件容器内映射 Weave 别名；不要劫持 Obsidian 宿主文本/边框变量。 */
 .weave-app {
   /* 字体设置 */

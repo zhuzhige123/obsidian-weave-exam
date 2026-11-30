@@ -338,15 +338,6 @@ body.is-phone.weave-edit-active .inline-editor-container {
   overflow: clip;
 }
 
-/*
- * 嵌入编辑器：官方 updateBottomPadding 会写巨大的 inline padding-bottom。
- * 标签页已在 app-container 内被键盘收缩，这里只保留常规编辑内边距。
- */
-body.is-mobile.weave-edit-active .embedded-editor-host .cm-content,
-body.is-phone.weave-edit-active .embedded-editor-host .cm-content {
-  padding-bottom: var(--weave-editor-padding-y, 12px) !important;
-}
-
 body.is-mobile.weave-edit-active .study-editor-toolbar,
 body.is-phone.weave-edit-active .study-editor-toolbar {
   padding: 0.5rem 0.5rem 0;

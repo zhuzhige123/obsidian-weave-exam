@@ -18,6 +18,35 @@ type CreateElementOptions = { cls?: string; text?: string };
 	globalThis as typeof globalThis & { activeDocument: Document }
 ).activeDocument = document;
 
+type CreateElFn = <K extends keyof HTMLElementTagNameMap>(
+	tag: K,
+	options?: CreateElementOptions,
+) => HTMLElementTagNameMap[K];
+
+if (
+	!(
+		HTMLElement.prototype as HTMLElement & {
+			createEl?: CreateElFn;
+		}
+	).createEl
+) {
+	(
+		HTMLElement.prototype as HTMLElement & {
+			createEl: CreateElFn;
+		}
+	).createEl = function createEl<K extends keyof HTMLElementTagNameMap>(
+		this: HTMLElement,
+		tag: K,
+		options?: CreateElementOptions,
+	) {
+		const el = document.createElement(tag);
+		if (options?.cls) el.className = options.cls;
+		if (typeof options?.text === "string") el.textContent = options.text;
+		this.appendChild(el);
+		return el;
+	};
+}
+
 if (
 	!(
 		HTMLElement.prototype as HTMLElement & {
@@ -33,10 +62,7 @@ if (
 		this: HTMLElement,
 		options?: CreateElementOptions,
 	) {
-		const el = document.createElement("div");
-		if (options?.cls) el.className = options.cls;
-		if (typeof options?.text === "string") el.textContent = options.text;
-		this.appendChild(el);
+		const el = this.createEl("div", options);
 		return el;
 	};
 }
@@ -56,11 +82,7 @@ if (
 		this: HTMLElement,
 		options?: CreateElementOptions,
 	) {
-		const el = document.createElement("span");
-		if (options?.cls) el.className = options.cls;
-		if (typeof options?.text === "string") el.textContent = options.text;
-		this.appendChild(el);
-		return el;
+		return this.createEl("span", options);
 	};
 }
 

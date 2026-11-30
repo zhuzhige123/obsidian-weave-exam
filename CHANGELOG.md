@@ -2,6 +2,32 @@
 
 Weave Exam 的用户向版本更新说明。安装或升级后可在 [Releases](https://github.com/zhuzhige123/obsidian-weave-exam/releases) 查看对应版本详情。
 
+## [1.0.2] - 2026-11-30
+
+# Weave Exam 1.0.2
+
+## 优化
+
+- 优化：对齐 Obsidian 社区审核：标准 GPL-3.0 许可证识别、主 README 英文说明、去掉多余类型断言与 `createElement` 回退
+
+## 修复
+
+- 修复：以 body 标记类替代宽 `:has` 选择器，降低审核性能警告
+- 修复：清理拆分残留的强制 `!important` / 多栏误报相关样式
+
+---
+
+# Weave Exam 1.0.2
+
+## Improved
+
+- Improved: Community review alignment — recognizable GPL-3.0 license, English primary README, remove unnecessary type assertions and `createElement` fallbacks
+
+## Fixed
+
+- Fixed: Replace broad `:has` selectors with body marker classes to avoid review performance warnings
+- Fixed: Remove leftover forced `!important` / false multicolumn CSS from the Exam split residue
+
 ## [1.0.1] - 2026-11-29
 
 # Weave Exam 1.0.1

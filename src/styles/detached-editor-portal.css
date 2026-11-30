@@ -3,43 +3,27 @@
  *
  * Obsidian `.menu` / `.suggestion-container` / `.popover` / `.modal-container` 默认约
  * --layer-menu(65) 或 --layer-modal(50)。
- * Weave 若干高层 fixed/portal 表面会把它们盖住，例如 AI 配置层、学习 overlay、
- * ActivationPrompt（.activation-prompt-overlay）。
- * DetachedLeafEditor 在桌面端学习/刷题 ItemView（标签页）内会使用 body portal（见 shouldUseBodyPortal）；
- * 学习/考试悬浮模态已在 body 上，改为原地挂载，避免拖窗时 fixed portal 停在旧位置。
+ * Weave 学习/考试/激活等高层表面会把它们盖住。
  *
- * 症状：列表菜单半透明、点不到——其实被盖在高层下面。
- * 策略：当任一护栏表面存在时，抬高 body 直属原生浮层。
+ * 策略：依赖 JS 已挂到 body 上的标记类抬高原生浮层（避免 :has 宽选择器）。
  * Weave 自开菜单仍应优先走 showWeaveMenuAtMouseEvent（内联 z-index 更稳）。
  */
 
-body:has(.weave-detached-editor-portal) > .menu,
-body:has(.weave-detached-editor-portal) > .suggestion-container,
-body:has(.weave-detached-editor-portal) > .popover,
-body:has(.weave-detached-editor-portal) > .modal-container,
-body:has(.ai-config-layer) > .menu,
-body:has(.ai-config-layer) > .suggestion-container,
-body:has(.ai-config-layer) > .popover,
-body:has(.ai-config-layer) > .modal-container,
-body:has(.preset-editor-overlay) > .menu,
-body:has(.preset-editor-overlay) > .suggestion-container,
-body:has(.preset-editor-overlay) > .popover,
-body:has(.preset-editor-overlay) > .modal-container,
-body:has(.study-interface-overlay) > .menu,
-body:has(.study-interface-overlay) > .suggestion-container,
-body:has(.study-interface-overlay) > .popover,
-body:has(.study-interface-overlay) > .modal-container,
-body:has(.weave-study-session-modal-active) > .menu,
-body:has(.weave-study-session-modal-active) > .suggestion-container,
-body:has(.weave-study-session-modal-active) > .popover,
-body:has(.weave-study-session-modal-active) > .modal-container,
-body:has(.question-bank-study-interface-overlay) > .menu,
-body:has(.question-bank-study-interface-overlay) > .suggestion-container,
-body:has(.question-bank-study-interface-overlay) > .popover,
-body:has(.question-bank-study-interface-overlay) > .modal-container,
-body:has(.activation-prompt-overlay) > .menu,
-body:has(.activation-prompt-overlay) > .suggestion-container,
-body:has(.activation-prompt-overlay) > .popover,
-body:has(.activation-prompt-overlay) > .modal-container {
+body.weave-study-session-modal-active > .menu,
+body.weave-study-session-modal-active > .suggestion-container,
+body.weave-study-session-modal-active > .popover,
+body.weave-study-session-modal-active > .modal-container,
+body.weave-study-active > .menu,
+body.weave-study-active > .suggestion-container,
+body.weave-study-active > .popover,
+body.weave-study-active > .modal-container,
+body.weave-edit-active > .menu,
+body.weave-edit-active > .suggestion-container,
+body.weave-edit-active > .popover,
+body.weave-edit-active > .modal-container,
+body.weave-activation-prompt-open > .menu,
+body.weave-activation-prompt-open > .suggestion-container,
+body.weave-activation-prompt-open > .popover,
+body.weave-activation-prompt-open > .modal-container {
 	z-index: calc(var(--weave-z-top, 10000) + 20);
 }

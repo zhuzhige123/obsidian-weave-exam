@@ -1,23 +1,8 @@
 /**
- * 卡片管理搜索：
- * 1) 宿主 input 默认描边会穿透 Svelte scoped，需全局压掉内层边框（避免框中框）
- * 2) FloatingMenu portal 到 body 时，外层壳透明，内层必须有全局实底
+ * 卡片搜索下拉：FloatingMenu portal 到 body 时，外层壳透明，内层必须有全局实底。
+ * Exam 当前无 card-search 宿主 input；保留 portal 面板样式供日后复用，
+ * 不再用 !important 压宿主 input 描边。
  */
-
-.weave-app .card-search-container .search-input-wrapper > input.search-input,
-.weave-app .card-search-container .search-input-wrapper > input.search-input:hover,
-.weave-app .card-search-container .search-input-wrapper > input.search-input:focus,
-.weave-app .card-search-container .search-input-wrapper > input.search-input:focus-visible {
-  border: none !important;
-  border-width: 0 !important;
-  border-radius: 0 !important;
-  background: transparent !important;
-  background-color: transparent !important;
-  box-shadow: none !important;
-  outline: none !important;
-  -webkit-appearance: none;
-  appearance: none;
-}
 
 body > .weave-floating-menu.card-search-floating-menu {
   min-width: 0;

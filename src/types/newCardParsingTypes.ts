@@ -615,8 +615,13 @@ type LegacyFolderDeckCountBag = {
 	fileCount?: number;
 };
 
-function asLegacyCountBag(mapping: object): LegacyFolderDeckCountBag {
-	return mapping as LegacyFolderDeckCountBag;
+type LegacyCountBagSource =
+	| Pick<FolderDeckMapping, "cardCount">
+	| LegacyFolderDeckCountBag
+	| FolderDeckMapping;
+
+function asLegacyCountBag(mapping: LegacyCountBagSource): LegacyFolderDeckCountBag {
+	return mapping;
 }
 
 /** 读取映射行上的卡片数量（兼容旧 fileCount 字段） */
@@ -631,9 +636,9 @@ export function getFolderDeckMappingCardCount(
 }
 
 function omitLegacyFileCount(mapping: FolderDeckMapping): FolderDeckMapping {
-	const bag = { ...asLegacyCountBag(mapping) };
-	delete bag.fileCount;
-	return bag as FolderDeckMapping;
+	const next: FolderDeckMapping = { ...mapping };
+	delete next.fileCount;
+	return next;
 }
 
 /** 规范化单条映射：统一 path、迁移 fileCount → cardCount */

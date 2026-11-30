@@ -156,8 +156,21 @@
 	display: flex;
 	align-items: center;
 	justify-content: space-between;
-	gap: 12px;
+	flex-wrap: wrap;
+	gap: 10px 12px;
 	margin-top: 14px;
+}
+
+.weave-license-gate__secondary > .weave-license-gate__btn--ghost {
+	flex: 0 1 auto;
+}
+
+.weave-exam-license-purchase-community-promo-modal__body {
+	margin: 0 0 var(--size-4-3, 0.75rem);
+	font-size: var(--font-ui-small, 0.95rem);
+	line-height: 1.65;
+	color: var(--text-muted);
+	white-space: pre-wrap;
 }
 
 .activation-prompt.weave-license-gate
