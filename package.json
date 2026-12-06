@@ -1,7 +1,7 @@
 {
   "name": "weave-exam",
   "private": true,
-  "version": "1.0.2",
+  "version": "1.0.3",
   "description": "Markdown-native exam quizzes for Obsidian (document quiz, migration from .qbank)",
   "main": "main.js",
   "type": "module",

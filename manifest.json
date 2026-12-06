@@ -1,7 +1,7 @@
 {
   "id": "weave-exam",
   "name": "Weave Exam",
-  "version": "1.0.2",
+  "version": "1.0.3",
   "minAppVersion": "1.8.7",
   "description": "Markdown-native exam quizzes: parse notes, practice tests, and write mastery stats back into your vault.",
   "author": "Rabbit (zhuzhige)",
